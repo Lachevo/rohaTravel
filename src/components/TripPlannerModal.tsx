@@ -5,6 +5,7 @@ import emailjs from '@emailjs/browser';
 import Logo from './Logo';
 import BookingConfirmation from './BookingConfirmation';
 import { X, Send, Sparkles, Loader2 } from 'lucide-react';
+import { useLanguage } from '@/context/LanguageContext';
 
 interface TripPlannerModalProps {
   isOpen: boolean;
@@ -35,6 +36,7 @@ export default function TripPlannerModal({ isOpen, onClose, initialService = '' 
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [errorMsg, setErrorMsg] = useState('');
+  const { t } = useLanguage();
 
   // Sync destination when initialService changes
   useEffect(() => {
@@ -124,13 +126,13 @@ export default function TripPlannerModal({ isOpen, onClose, initialService = '' 
             <Logo variant="full" size="sm" />
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#B5CDD1]/20 text-[#B5CDD1] text-xs font-bold uppercase tracking-wider">
               <Sparkles className="w-3.5 h-3.5" />
-              <span>Interactive Builder</span>
+              <span>{t.plannerModal.badge}</span>
             </div>
           </div>
 
-          <h3 className="text-2xl font-bold font-heading">Plan Your Roha Travel Journey</h3>
+          <h3 className="text-2xl font-bold font-heading">{t.plannerModal.title}</h3>
           <p className="text-xs text-[#EBF3F4]/80 font-light mt-1">
-            Select your travel preferences and our advisor will construct a tailored package.
+            {t.plannerModal.subtitle}
           </p>
         </div>
 
@@ -145,7 +147,7 @@ export default function TripPlannerModal({ isOpen, onClose, initialService = '' 
             <form onSubmit={handleSubmit} className="space-y-4">
 
               <div>
-                <label className="block text-xs font-bold text-[#566C7B] uppercase tracking-wider mb-1">Target Destination</label>
+                <label className="block text-xs font-bold text-[#566C7B] uppercase tracking-wider mb-1">{t.plannerModal.destinationLabel}</label>
                 <select
                   value={destination}
                   onChange={(e) => setDestination(e.target.value)}
@@ -159,7 +161,7 @@ export default function TripPlannerModal({ isOpen, onClose, initialService = '' 
 
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-bold text-[#566C7B] uppercase tracking-wider mb-1">Travelers</label>
+                  <label className="block text-xs font-bold text-[#566C7B] uppercase tracking-wider mb-1">{t.plannerModal.travelersLabel}</label>
                   <select
                     value={travelers}
                     onChange={(e) => setTravelers(e.target.value)}
@@ -172,7 +174,7 @@ export default function TripPlannerModal({ isOpen, onClose, initialService = '' 
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-[#566C7B] uppercase tracking-wider mb-1">Travel Style</label>
+                  <label className="block text-xs font-bold text-[#566C7B] uppercase tracking-wider mb-1">{t.plannerModal.travelStyleLabel}</label>
                   <select
                     value={budget}
                     onChange={(e) => setBudget(e.target.value)}
@@ -186,11 +188,11 @@ export default function TripPlannerModal({ isOpen, onClose, initialService = '' 
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-[#566C7B] uppercase tracking-wider mb-1">Your Full Name</label>
+                <label className="block text-xs font-bold text-[#566C7B] uppercase tracking-wider mb-1">{t.plannerModal.fullNameLabel}</label>
                 <input
                   type="text"
                   required
-                  placeholder="Enter your name"
+                  placeholder={t.plannerModal.fullNamePlaceholder}
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   className="w-full px-4 py-3 rounded-xl border border-[#E0EAEC] text-sm focus:outline-none focus:border-[#2E4A5E]"
@@ -198,11 +200,11 @@ export default function TripPlannerModal({ isOpen, onClose, initialService = '' 
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-[#566C7B] uppercase tracking-wider mb-1">Phone Number (Required for Callback)</label>
+                <label className="block text-xs font-bold text-[#566C7B] uppercase tracking-wider mb-1">{t.plannerModal.phoneLabel}</label>
                 <input
                   type="tel"
                   required
-                  placeholder="+251 911 000 000"
+                  placeholder={t.plannerModal.phonePlaceholder}
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   className="w-full px-4 py-3 rounded-xl border border-[#E0EAEC] text-sm focus:outline-none focus:border-[#2E4A5E]"
@@ -214,7 +216,7 @@ export default function TripPlannerModal({ isOpen, onClose, initialService = '' 
                 className="btn-mint w-full py-4 font-bold text-sm shadow-lg justify-center mt-2"
               >
                 <Send className="w-4 h-4" />
-                <span>Request Custom Proposal</span>
+                <span>{t.plannerModal.submitBtn}</span>
               </button>
 
             </form>
@@ -224,8 +226,7 @@ export default function TripPlannerModal({ isOpen, onClose, initialService = '' 
         {step === 'sending' && (
           <div className="p-10 flex flex-col items-center justify-center gap-4 min-h-[300px]">
             <Loader2 className="w-12 h-12 text-[#2E4A5E] animate-spin" />
-            <p className="text-sm font-semibold text-[#1E3342]">Submitting your request…</p>
-            <p className="text-xs text-[#566C7B]">Sending to Roha Travel advisors</p>
+            <p className="text-sm font-semibold text-[#1E3342]">{t.plannerModal.submitting}</p>
           </div>
         )}
 

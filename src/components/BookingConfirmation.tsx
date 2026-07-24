@@ -1,8 +1,8 @@
 'use client';
 
 import React from 'react';
-import { CheckCircle, X, Clock, Phone, MessageCircle, Star, ArrowLeft, Sparkles } from 'lucide-react';
-import Link from 'next/link';
+import { CheckCircle, Clock, Phone, MessageCircle, Star, ArrowLeft, Sparkles } from 'lucide-react';
+import { useLanguage } from '@/context/LanguageContext';
 
 interface BookingConfirmationProps {
   referenceNumber: string;
@@ -23,6 +23,7 @@ export default function BookingConfirmation({
   phone,
   onClose,
 }: BookingConfirmationProps) {
+  const { t } = useLanguage();
   const whatsappNumber = '+251911611111';
   const whatsappMessage = encodeURIComponent(
     `Hello Roha Travel! My booking reference is ${referenceNumber}. I submitted a trip plan request for ${destination}. Name: ${name}, Phone: ${phone}.`
@@ -41,30 +42,30 @@ export default function BookingConfirmation({
           </div>
         </div>
         <div>
-          <h4 className="text-xl font-bold text-[#1E3342] font-heading">Request Confirmed!</h4>
+          <h4 className="text-xl font-bold text-[#1E3342] font-heading">{t.confirmation.title}</h4>
           <p className="text-sm text-[#566C7B] mt-1">
-            Your custom travel proposal has been submitted to a senior Roha Travel advisor.
+            {t.confirmation.subtitle}
           </p>
         </div>
       </div>
 
       {/* Reference Number */}
       <div className="bg-gradient-to-r from-[#EBF3F4] to-[#F7FAFA] border border-[#B5CDD1] rounded-2xl p-4 text-center">
-        <p className="text-xs font-bold uppercase tracking-widest text-[#566C7B] mb-1">Booking Reference</p>
+        <p className="text-xs font-bold uppercase tracking-widest text-[#566C7B] mb-1">{t.confirmation.refLabel}</p>
         <p className="text-2xl font-bold text-[#2E4A5E] font-heading tracking-wider">{referenceNumber}</p>
-        <p className="text-[10px] text-[#566C7B] mt-1">Keep this reference for your callback</p>
+        <p className="text-[10px] text-[#566C7B] mt-1">{t.confirmation.refSub}</p>
       </div>
 
       {/* Booking Summary */}
       <div className="bg-white border border-[#E0EAEC] rounded-2xl p-4 space-y-3">
-        <h5 className="text-xs font-bold uppercase tracking-wider text-[#566C7B]">Your Request Summary</h5>
+        <h5 className="text-xs font-bold uppercase tracking-wider text-[#566C7B]">{t.confirmation.summaryTitle}</h5>
         <div className="space-y-2">
           {[
-            { label: 'Destination', value: destination },
-            { label: 'Travelers', value: travelers },
-            { label: 'Travel Style', value: travelStyle },
-            { label: 'Contact Name', value: name },
-            { label: 'Callback Number', value: phone },
+            { label: t.confirmation.destination, value: destination },
+            { label: t.confirmation.travelers, value: travelers },
+            { label: t.confirmation.style, value: travelStyle },
+            { label: t.confirmation.name, value: name },
+            { label: t.confirmation.phone, value: phone },
           ].map((item) => (
             <div key={item.label} className="flex items-start justify-between gap-4">
               <span className="text-xs text-[#566C7B] shrink-0">{item.label}</span>
@@ -76,12 +77,12 @@ export default function BookingConfirmation({
 
       {/* What Happens Next */}
       <div className="space-y-2">
-        <h5 className="text-xs font-bold uppercase tracking-wider text-[#566C7B]">What Happens Next</h5>
+        <h5 className="text-xs font-bold uppercase tracking-wider text-[#566C7B]">{t.confirmation.nextStepsTitle}</h5>
         <div className="space-y-3">
           {[
-            { icon: Clock, step: '1', title: 'Advisor Review', desc: 'A senior advisor reviews your request within 2 hours', time: 'Within 2 hours' },
-            { icon: Phone, step: '2', title: 'Callback', desc: 'We call you at the provided number to discuss your itinerary', time: 'Same day' },
-            { icon: Star, step: '3', title: 'Custom Proposal', desc: 'A detailed, priced proposal is prepared and sent to you', time: 'Within 24 hours' },
+            { icon: Clock, step: '1', title: t.confirmation.step1Title, desc: t.confirmation.step1Desc, time: t.confirmation.step1Time },
+            { icon: Phone, step: '2', title: t.confirmation.step2Title, desc: t.confirmation.step2Desc, time: t.confirmation.step2Time },
+            { icon: Star, step: '3', title: t.confirmation.step3Title, desc: t.confirmation.step3Desc, time: t.confirmation.step3Time },
           ].map((item, idx) => (
             <div key={idx} className="flex items-start gap-3 p-3 rounded-xl bg-[#F7FAFA] border border-[#E0EAEC]">
               <div className="w-7 h-7 rounded-full bg-[#2E4A5E] text-white flex items-center justify-center text-xs font-bold shrink-0">
@@ -108,14 +109,14 @@ export default function BookingConfirmation({
           className="flex-1 flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#25D366] text-white text-sm font-bold hover:bg-[#1ebe59] transition-colors"
         >
           <MessageCircle className="w-4 h-4" />
-          <span>WhatsApp Us</span>
+          <span>{t.confirmation.whatsappBtn}</span>
         </a>
         <button
           onClick={onClose}
           className="flex-1 flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#F7FAFA] border border-[#E0EAEC] text-[#2E4A5E] text-sm font-bold hover:bg-[#EBF3F4] transition-colors"
         >
           <ArrowLeft className="w-4 h-4" />
-          <span>Close</span>
+          <span>{t.confirmation.closeBtn}</span>
         </button>
       </div>
     </div>

@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
+import { useLanguage } from '@/context/LanguageContext';
 import { 
   Plane, 
   Church, 
@@ -28,6 +29,7 @@ interface ServicesSectionProps {
 
 export default function ServicesSection({ onSelectService }: ServicesSectionProps) {
   const [activeTab, setActiveTab] = useState<'all' | 'international' | 'pilgrimage' | 'ethiopia' | 'medical' | 'adventure'>('all');
+  const { t } = useLanguage();
 
   return (
     <section id="services" className="py-24 bg-[#F7FAFA] relative">
@@ -37,25 +39,25 @@ export default function ServicesSection({ onSelectService }: ServicesSectionProp
         <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
           <span className="section-badge">
             <Compass className="w-4 h-4 text-[#2E4A5E]" />
-            Bespoke Travel Solutions
+            {t.services.badge}
           </span>
           <h2 className="section-title">
-            Tailored Experiences Designed For Discerning Travelers
+            {t.services.title}
           </h2>
           <p className="section-description mx-auto">
-            From international European getaways and ancient spiritual pilgrimages to world-class medical travel and high-adrenaline adventure, Roha Travel delivers end-to-end excellence.
+            {t.services.description}
           </p>
         </div>
 
         {/* Tab Filters */}
         <div className="flex flex-wrap justify-center gap-2 md:gap-3 mb-16">
           {[
-            { id: 'all', label: 'All Offerings' },
-            { id: 'international', label: 'International Tours' },
-            { id: 'pilgrimage', label: 'Pilgrimage Tours' },
-            { id: 'ethiopia', label: 'Ethiopian Heritage' },
-            { id: 'medical', label: 'Medical Tourism' },
-            { id: 'adventure', label: 'Adventure Travel' },
+            { id: 'all', label: t.services.tabs.all },
+            { id: 'international', label: t.services.tabs.international },
+            { id: 'pilgrimage', label: t.services.tabs.pilgrimage },
+            { id: 'ethiopia', label: t.services.tabs.ethiopia },
+            { id: 'medical', label: t.services.tabs.medical },
+            { id: 'adventure', label: t.services.tabs.adventure },
           ].map((tab) => (
             <button
               key={tab.id}

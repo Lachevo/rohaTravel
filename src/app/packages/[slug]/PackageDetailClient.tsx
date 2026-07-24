@@ -5,6 +5,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Package } from '@/lib/packages';
 import TripPlannerModal from '@/components/TripPlannerModal';
+import { useLanguage } from '@/context/LanguageContext';
 import {
   ArrowLeft,
   CheckCircle2,
@@ -27,6 +28,7 @@ interface Props {
 export default function PackageDetailClient({ pkg }: Props) {
   const [plannerOpen, setPlannerOpen] = useState(false);
   const [expandedDay, setExpandedDay] = useState<number | null>(0);
+  const { t } = useLanguage();
 
   return (
     <>
@@ -49,7 +51,7 @@ export default function PackageDetailClient({ pkg }: Props) {
             className="absolute top-6 left-6 flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 backdrop-blur-md text-white text-xs font-semibold hover:bg-white/20 transition-colors border border-white/20"
           >
             <ArrowLeft className="w-4 h-4" />
-            Back to Services
+            {t.packagePage.backToServices}
           </Link>
 
           {/* Badge */}
@@ -92,7 +94,7 @@ export default function PackageDetailClient({ pkg }: Props) {
 
               {/* Overview */}
               <section>
-                <h2 className="text-2xl font-bold font-heading text-[#1E3342] mb-4">Overview</h2>
+                <h2 className="text-2xl font-bold font-heading text-[#1E3342] mb-4">{t.packagePage.overview}</h2>
                 <p className="text-[#566C7B] leading-relaxed">{pkg.overview}</p>
 
                 {/* Highlights */}
@@ -112,7 +114,7 @@ export default function PackageDetailClient({ pkg }: Props) {
                   <div className="p-2 rounded-xl bg-[#2E4A5E] text-white">
                     <Calendar className="w-5 h-5" />
                   </div>
-                  <h2 className="text-2xl font-bold font-heading text-[#1E3342]">Day-by-Day Itinerary</h2>
+                  <h2 className="text-2xl font-bold font-heading text-[#1E3342]">{t.packagePage.itinerary}</h2>
                 </div>
 
                 <div className="relative space-y-3">
@@ -133,7 +135,7 @@ export default function PackageDetailClient({ pkg }: Props) {
                           {day.day}
                         </div>
                         <div className="flex-1 min-w-0">
-                          <p className="text-[10px] uppercase tracking-widest text-[#B5CDD1] font-bold">Day {day.day}</p>
+                          <p className="text-[10px] uppercase tracking-widest text-[#B5CDD1] font-bold">{t.packagePage.day} {day.day}</p>
                           <h3 className="text-sm font-bold text-[#1E3342] leading-snug">{day.title}</h3>
                         </div>
                         {expandedDay === idx
@@ -154,11 +156,11 @@ export default function PackageDetailClient({ pkg }: Props) {
 
               {/* Included / Excluded */}
               <section>
-                <h2 className="text-2xl font-bold font-heading text-[#1E3342] mb-6">What's Covered</h2>
+                <h2 className="text-2xl font-bold font-heading text-[#1E3342] mb-6">{t.packagePage.included} &amp; {t.packagePage.excluded}</h2>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                   <div className="bg-white rounded-2xl border border-[#E0EAEC] p-6 space-y-3">
                     <h3 className="text-sm font-bold text-[#2E4A5E] uppercase tracking-wider flex items-center gap-2">
-                      <CheckCircle2 className="w-4 h-4" /> Included
+                      <CheckCircle2 className="w-4 h-4" /> {t.packagePage.included}
                     </h3>
                     <ul className="space-y-2">
                       {pkg.included.map((item, i) => (
@@ -171,7 +173,7 @@ export default function PackageDetailClient({ pkg }: Props) {
                   </div>
                   <div className="bg-white rounded-2xl border border-[#E0EAEC] p-6 space-y-3">
                     <h3 className="text-sm font-bold text-[#566C7B] uppercase tracking-wider flex items-center gap-2">
-                      <X className="w-4 h-4" /> Not Included
+                      <X className="w-4 h-4" /> {t.packagePage.excluded}
                     </h3>
                     <ul className="space-y-2">
                       {pkg.excluded.map((item, i) => (
@@ -192,7 +194,7 @@ export default function PackageDetailClient({ pkg }: Props) {
 
               {/* Pricing Tiers */}
               <div className="bg-white rounded-2xl border border-[#E0EAEC] shadow-sm p-6 space-y-4">
-                <h2 className="text-lg font-bold font-heading text-[#1E3342]">Select Your Package</h2>
+                <h2 className="text-lg font-bold font-heading text-[#1E3342]">{t.packagePage.selectPackage}</h2>
                 <div className="space-y-4">
                   {pkg.pricing.map((tier, i) => (
                     <div
@@ -205,7 +207,7 @@ export default function PackageDetailClient({ pkg }: Props) {
                     >
                       {tier.highlight && (
                         <span className="inline-block text-[10px] uppercase tracking-widest font-bold text-[#2E4A5E] bg-[#B5CDD1]/40 px-2 py-0.5 rounded-full mb-2">
-                          Most Popular
+                          {t.packagePage.mostPopular}
                         </span>
                       )}
                       <div className="flex items-end justify-between mb-3">
@@ -213,7 +215,7 @@ export default function PackageDetailClient({ pkg }: Props) {
                         <div className="text-right">
                           {tier.currency && <span className="text-xs text-[#566C7B]">{tier.currency} </span>}
                           <span className="text-xl font-bold text-[#2E4A5E]">{tier.price}</span>
-                          {tier.currency && <span className="text-xs text-[#566C7B]">/person</span>}
+                          {tier.currency && <span className="text-xs text-[#566C7B]">{t.packagePage.perPerson}</span>}
                         </div>
                       </div>
                       <ul className="space-y-1.5">
@@ -234,18 +236,17 @@ export default function PackageDetailClient({ pkg }: Props) {
                 onClick={() => setPlannerOpen(true)}
                 className="btn-primary w-full py-4 text-sm font-bold shadow-lg"
               >
-                <span>Plan This Trip</span>
+                <span>{t.packagePage.planThisTrip}</span>
                 <ArrowUpRight className="w-4 h-4" />
               </button>
 
               <p className="text-center text-xs text-[#566C7B]">
-                Free consultation · No commitment required<br />
-                Advisor calls within 2 hours
+                {t.packagePage.freeConsultation}
               </p>
 
               {/* Contact quick links */}
               <div className="bg-[#1E3342] rounded-2xl p-5 text-white space-y-3">
-                <p className="text-xs font-bold uppercase tracking-wider text-[#B5CDD1]">Need Help?</p>
+                <p className="text-xs font-bold uppercase tracking-wider text-[#B5CDD1]">{t.packagePage.needHelp}</p>
                 <a
                   href="https://wa.me/251911611111"
                   target="_blank"

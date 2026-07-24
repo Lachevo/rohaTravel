@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import emailjs from '@emailjs/browser';
+import { useLanguage } from '@/context/LanguageContext';
 import { 
   Phone, 
   Mail, 
@@ -27,6 +28,7 @@ export default function ContactSection() {
   const [submitState, setSubmitState] = useState<'idle' | 'sending' | 'done'>('idle');
   const [referenceNumber, setReferenceNumber] = useState('');
   const [errorMsg, setErrorMsg] = useState('');
+  const { t } = useLanguage();
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -84,13 +86,13 @@ export default function ContactSection() {
         <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
           <span className="section-badge">
             <Mail className="w-4 h-4 text-[#2E4A5E]" />
-            Connect With Us
+            {t.contact.badge}
           </span>
           <h2 className="section-title">
-            Start Planning Your Extraordinary Journey
+            {t.contact.title}
           </h2>
           <p className="section-description mx-auto">
-            Our expert advisors are ready to tailor your travel experience down to the finest detail. Reach out to us via form, phone, or visit our office.
+            {t.contact.description}
           </p>
         </div>
 
@@ -100,7 +102,7 @@ export default function ContactSection() {
           <div className="lg:col-span-5 space-y-8">
             
             <div className="bg-white p-8 rounded-3xl border border-[#E0EAEC] shadow-md space-y-6">
-              <h3 className="text-2xl font-bold font-heading text-[#1E3342]">Roha Travel Headquarters</h3>
+              <h3 className="text-2xl font-bold font-heading text-[#1E3342]">{t.contact.hqTitle}</h3>
 
               <div className="space-y-6">
                 <div className="flex items-start gap-4">
@@ -108,7 +110,7 @@ export default function ContactSection() {
                     <MapPin className="w-6 h-6" />
                   </div>
                   <div>
-                    <h4 className="text-xs font-bold uppercase tracking-wider text-[#566C7B]">Office Address</h4>
+                    <h4 className="text-xs font-bold uppercase tracking-wider text-[#566C7B]">{t.contact.addressLabel}</h4>
                     <a href="https://maps.google.com/?q=Addis+Ababa,+Ethiopia" target="_blank" rel="noopener noreferrer" className="text-sm font-semibold text-[#0E1A24] mt-0.5 hover:text-[#2E4A5E] transition-colors inline-block">
                       Addis Ababa, Ethiopia
                     </a>
@@ -120,7 +122,7 @@ export default function ContactSection() {
                     <Phone className="w-6 h-6" />
                   </div>
                   <div>
-                    <h4 className="text-xs font-bold uppercase tracking-wider text-[#566C7B]">Telephone & WhatsApp</h4>
+                    <h4 className="text-xs font-bold uppercase tracking-wider text-[#566C7B]">{t.contact.phoneLabel}</h4>
                     <p className="text-sm font-semibold text-[#0E1A24] mt-0.5">
                       <a href="tel:+251911611111" className="hover:text-[#2E4A5E] transition-colors">+251-91-161-1111</a> / <a href="tel:+251911888666" className="hover:text-[#2E4A5E] transition-colors">+251-91-188-8666</a><br />
                       <a href="tel:+251913118414" className="hover:text-[#2E4A5E] transition-colors">+251-91-311-8414</a> / <a href="tel:+251978231313" className="hover:text-[#2E4A5E] transition-colors">+251-97-823-1313</a>
@@ -133,7 +135,7 @@ export default function ContactSection() {
                     <Mail className="w-6 h-6" />
                   </div>
                   <div>
-                    <h4 className="text-xs font-bold uppercase tracking-wider text-[#566C7B]">Email Address</h4>
+                    <h4 className="text-xs font-bold uppercase tracking-wider text-[#566C7B]">{t.contact.emailLabel}</h4>
                     <a href="mailto:info@roha-travels.com" className="text-sm font-semibold text-[#0E1A24] mt-0.5 hover:text-[#2E4A5E] transition-colors inline-block">
                       info@roha-travels.com
                     </a>
@@ -145,9 +147,9 @@ export default function ContactSection() {
                     <Clock className="w-6 h-6" />
                   </div>
                   <div>
-                    <h4 className="text-xs font-bold uppercase tracking-wider text-[#566C7B]">Business Hours</h4>
+                    <h4 className="text-xs font-bold uppercase tracking-wider text-[#566C7B]">{t.contact.hoursLabel}</h4>
                     <p className="text-sm font-semibold text-[#0E1A24] mt-0.5">
-                      Mon - Sat: 8:30 AM - 6:00 PM (EAT)<br />24/7 Emergency Medical Support
+                      {t.contact.hoursValue}
                     </p>
                   </div>
                 </div>
@@ -195,13 +197,13 @@ export default function ContactSection() {
 
           {/* Interactive Contact Form */}
           <div className="lg:col-span-7 bg-white p-8 md:p-12 rounded-3xl border border-[#E0EAEC] shadow-xl">
-            <h3 className="text-2xl font-bold font-heading text-[#1E3342] mb-2">Send Us a Message</h3>
-            <p className="text-xs text-[#566C7B] mb-8">Fill out the details below and an itinerary specialist will contact you within 4 hours.</p>
+            <h3 className="text-2xl font-bold font-heading text-[#1E3342] mb-2">{t.contact.formTitle}</h3>
+            <p className="text-xs text-[#566C7B] mb-8">{t.contact.formDesc}</p>
 
             {submitState === 'sending' && (
               <div className="p-8 flex flex-col items-center justify-center gap-4 min-h-[200px]">
                 <div className="w-12 h-12 border-4 border-[#B5CDD1] border-t-[#2E4A5E] rounded-full animate-spin" />
-                <p className="text-sm font-semibold text-[#1E3342]">Sending your inquiry…</p>
+                <p className="text-sm font-semibold text-[#1E3342]">{t.contact.sending}</p>
               </div>
             )}
             {submitState === 'done' ? (
@@ -209,13 +211,13 @@ export default function ContactSection() {
                 <div className="w-14 h-14 bg-[#2E4A5E] text-white rounded-full flex items-center justify-center mx-auto">
                   <CheckCircle className="w-8 h-8" />
                 </div>
-                <h4 className="text-xl font-bold text-[#1E3342] font-heading">Inquiry Received Successfully!</h4>
+                <h4 className="text-xl font-bold text-[#1E3342] font-heading">{t.contact.successTitle}</h4>
                 <div className="inline-block bg-white border border-[#B5CDD1] rounded-xl px-6 py-3">
-                  <p className="text-xs text-[#566C7B] font-bold uppercase tracking-widest">Your Reference</p>
+                  <p className="text-xs text-[#566C7B] font-bold uppercase tracking-widest">{t.confirmation.refLabel}</p>
                   <p className="text-2xl font-bold text-[#2E4A5E] font-heading tracking-wider">{referenceNumber}</p>
                 </div>
                 <p className="text-sm text-[#566C7B]">
-                  Thank you, <strong>{formData.name}</strong>! Our senior travel advisor will contact you within 4 hours with your customized proposal.
+                  {t.contact.successMsg}
                 </p>
                 {errorMsg && <p className="text-xs text-amber-600">{errorMsg}</p>}
               </div>
@@ -224,7 +226,7 @@ export default function ContactSection() {
                 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                   <div>
-                    <label className="block text-xs font-bold text-[#566C7B] uppercase tracking-wider mb-2">Full Name *</label>
+                    <label className="block text-xs font-bold text-[#566C7B] uppercase tracking-wider mb-2">{t.contact.nameLabel}</label>
                     <input
                       type="text"
                       required
@@ -235,7 +237,7 @@ export default function ContactSection() {
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-[#566C7B] uppercase tracking-wider mb-2">Email Address *</label>
+                    <label className="block text-xs font-bold text-[#566C7B] uppercase tracking-wider mb-2">{t.contact.emailLabelForm}</label>
                     <input
                       type="email"
                       required
@@ -249,7 +251,7 @@ export default function ContactSection() {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                   <div>
-                    <label className="block text-xs font-bold text-[#566C7B] uppercase tracking-wider mb-2">Phone Number *</label>
+                    <label className="block text-xs font-bold text-[#566C7B] uppercase tracking-wider mb-2">{t.contact.phoneLabelForm}</label>
                     <input
                       type="tel"
                       required
@@ -260,7 +262,7 @@ export default function ContactSection() {
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-[#566C7B] uppercase tracking-wider mb-2">Travel Service Interest</label>
+                    <label className="block text-xs font-bold text-[#566C7B] uppercase tracking-wider mb-2">{t.contact.serviceLabel}</label>
                     <select
                       value={formData.service}
                       onChange={(e) => setFormData({ ...formData, service: e.target.value })}
@@ -276,11 +278,11 @@ export default function ContactSection() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-[#566C7B] uppercase tracking-wider mb-2">Your Message / Travel Request</label>
+                  <label className="block text-xs font-bold text-[#566C7B] uppercase tracking-wider mb-2">{t.contact.messageLabel}</label>
                   <textarea
                     rows={4}
                     required
-                    placeholder="Tell us about your planned travel dates, preferences, number of travelers, or specific requests..."
+                    placeholder={t.contact.messagePlaceholder}
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                     className="w-full px-4 py-3 rounded-xl border border-[#E0EAEC] text-sm focus:outline-none focus:border-[#2E4A5E] transition-colors resize-none"
@@ -292,7 +294,7 @@ export default function ContactSection() {
                   className="btn-primary w-full py-4 text-sm font-bold shadow-lg"
                 >
                   <Send className="w-4 h-4" />
-                  <span>Send Travel Inquiry</span>
+                  <span>{t.contact.submitBtn}</span>
                 </button>
 
               </form>

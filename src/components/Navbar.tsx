@@ -2,7 +2,8 @@
 
 import React, { useState, useEffect } from 'react';
 import Logo from './Logo';
-import { Menu, X, PhoneCall, Compass, CalendarCheck } from 'lucide-react';
+import { Menu, X, PhoneCall, Compass, CalendarCheck, Globe } from 'lucide-react';
+import { useLanguage } from '@/context/LanguageContext';
 
 interface NavbarProps {
   onOpenPlanner: () => void;
@@ -11,6 +12,7 @@ interface NavbarProps {
 export default function Navbar({ onOpenPlanner }: NavbarProps) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const { language, setLanguage, t } = useLanguage();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -25,12 +27,12 @@ export default function Navbar({ onOpenPlanner }: NavbarProps) {
   }, []);
 
   const navLinks = [
-    { name: 'Home', href: '#home' },
-    { name: 'About', href: '#about' },
-    { name: 'Services', href: '#services' },
-    { name: 'Destinations', href: '#destinations' },
-    { name: 'Testimonials', href: '#testimonials' },
-    { name: 'Contact', href: '#contact' },
+    { name: t.nav.home, href: '/#home' },
+    { name: t.nav.about, href: '/#about' },
+    { name: t.nav.services, href: '/#services' },
+    { name: t.nav.destinations, href: '/#destinations' },
+    { name: t.nav.testimonials, href: '/#testimonials' },
+    { name: t.nav.contact, href: '/#contact' },
   ];
 
   return (
@@ -43,12 +45,12 @@ export default function Navbar({ onOpenPlanner }: NavbarProps) {
     >
       <div className="container mx-auto px-4 md:px-8 flex items-center justify-between">
         {/* Brand Logo */}
-        <a href="#home" className="flex items-center text-white no-underline focus:outline-none">
+        <a href="/#home" className="flex items-center text-white no-underline focus:outline-none">
           <Logo variant="full" size={isScrolled ? 'md' : 'lg'} />
         </a>
 
         {/* Desktop Nav Links */}
-        <nav className="hidden lg:flex items-center gap-8">
+        <nav className="hidden lg:flex items-center gap-7">
           {navLinks.map((link) => (
             <a
               key={link.name}
@@ -60,8 +62,33 @@ export default function Navbar({ onOpenPlanner }: NavbarProps) {
           ))}
         </nav>
 
-        {/* Action Button & Contact info */}
+        {/* Action Button, Phone & Language Switcher */}
         <div className="hidden lg:flex items-center gap-4">
+
+          {/* Language Switcher Pill */}
+          <div className="flex items-center bg-white/10 backdrop-blur-md rounded-full border border-white/20 p-1">
+            <button
+              onClick={() => setLanguage('en')}
+              className={`px-2.5 py-1 rounded-full text-xs font-bold transition-all ${
+                language === 'en'
+                  ? 'bg-[#B5CDD1] text-[#13222E] shadow-sm'
+                  : 'text-white/80 hover:text-white'
+              }`}
+            >
+              EN
+            </button>
+            <button
+              onClick={() => setLanguage('am')}
+              className={`px-2.5 py-1 rounded-full text-xs font-bold transition-all ${
+                language === 'am'
+                  ? 'bg-[#B5CDD1] text-[#13222E] shadow-sm'
+                  : 'text-white/80 hover:text-white'
+              }`}
+            >
+              አማ
+            </button>
+          </div>
+
           <a
             href="tel:+251911611111"
             className="flex items-center gap-2 text-xs text-[#B5CDD1] font-medium no-underline hover:text-white transition-colors"
@@ -69,23 +96,45 @@ export default function Navbar({ onOpenPlanner }: NavbarProps) {
             <PhoneCall className="w-4 h-4 text-[#B5CDD1]" />
             <span>+251-91-161-1111</span>
           </a>
+
           <button
             onClick={onOpenPlanner}
             className="btn-mint text-xs py-2.5 px-5 shadow-md flex items-center gap-2"
           >
             <CalendarCheck className="w-4 h-4" />
-            <span>Plan My Trip</span>
+            <span>{t.nav.planTrip}</span>
           </button>
         </div>
 
-        {/* Mobile Menu Button */}
-        <button
-          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          className="lg:hidden text-white p-2 focus:outline-none rounded-lg bg-white/10 border border-white/20"
-          aria-label="Toggle menu"
-        >
-          {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-        </button>
+        {/* Mobile menu + language toggle */}
+        <div className="flex lg:hidden items-center gap-2">
+          <div className="flex items-center bg-white/10 backdrop-blur-md rounded-full border border-white/20 p-0.5 text-xs">
+            <button
+              onClick={() => setLanguage('en')}
+              className={`px-2 py-0.5 rounded-full font-bold transition-all ${
+                language === 'en' ? 'bg-[#B5CDD1] text-[#13222E]' : 'text-white/80'
+              }`}
+            >
+              EN
+            </button>
+            <button
+              onClick={() => setLanguage('am')}
+              className={`px-2 py-0.5 rounded-full font-bold transition-all ${
+                language === 'am' ? 'bg-[#B5CDD1] text-[#13222E]' : 'text-white/80'
+              }`}
+            >
+              አማ
+            </button>
+          </div>
+
+          <button
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            className="text-white p-2 focus:outline-none rounded-lg bg-white/10 border border-white/20"
+            aria-label="Toggle menu"
+          >
+            {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+          </button>
+        </div>
       </div>
 
       {/* Mobile Drawer */}
@@ -113,7 +162,7 @@ export default function Navbar({ onOpenPlanner }: NavbarProps) {
               className="btn-mint w-full justify-center text-sm py-3"
             >
               <Compass className="w-4 h-4" />
-              Plan My Trip
+              {t.nav.planTrip}
             </button>
           </div>
         </div>
