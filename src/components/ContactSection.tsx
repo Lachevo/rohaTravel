@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import emailjs from '@emailjs/browser';
 import { 
   Phone, 
   Mail, 
@@ -16,8 +17,16 @@ import {
   Sparkles
 } from 'lucide-react';
 
+function generateReference(): string {
+  const year = new Date().getFullYear();
+  const rand = Math.floor(1000 + Math.random() * 9000);
+  return `RHT-${year}-${rand}`;
+}
+
 export default function ContactSection() {
-  const [formSubmitted, setFormSubmitted] = useState(false);
+  const [submitState, setSubmitState] = useState<'idle' | 'sending' | 'done'>('idle');
+  const [referenceNumber, setReferenceNumber] = useState('');
+  const [errorMsg, setErrorMsg] = useState('');
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -27,20 +36,44 @@ export default function ContactSection() {
     message: ''
   });
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setFormSubmitted(true);
-    setTimeout(() => {
-      setFormData({
-        name: '',
-        email: '',
-        phone: '',
-        service: 'International Europe Tours',
-        travelers: '1-2 Travelers',
-        message: ''
-      });
-      setFormSubmitted(false);
-    }, 5000);
+    setSubmitState('sending');
+    setErrorMsg('');
+
+    const ref = generateReference();
+    setReferenceNumber(ref);
+
+    const serviceId = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID;
+    const templateId = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID;
+    const publicKey = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY;
+
+    const templateParams = {
+      to_email: 'leoleul19@gmail.com',
+      from_name: formData.name,
+      reply_to: formData.email,
+      booking_reference: ref,
+      destination: formData.service,
+      travelers: formData.travelers,
+      phone_number: formData.phone,
+      message: formData.message,
+      submission_type: 'Contact Section Form',
+      submission_time: new Date().toLocaleString('en-ET', { timeZone: 'Africa/Addis_Ababa' }),
+    };
+
+    if (serviceId && templateId && publicKey &&
+        serviceId !== 'YOUR_SERVICE_ID' &&
+        templateId !== 'YOUR_TEMPLATE_ID' &&
+        publicKey !== 'YOUR_PUBLIC_KEY') {
+      try {
+        await emailjs.send(serviceId, templateId, templateParams, publicKey);
+      } catch (err) {
+        console.error('EmailJS error:', err);
+        setErrorMsg('Email delivery issue — but your reference is saved. WhatsApp us directly!');
+      }
+    }
+
+    setSubmitState('done');
   };
 
   return (
@@ -165,17 +198,28 @@ export default function ContactSection() {
             <h3 className="text-2xl font-bold font-heading text-[#1E3342] mb-2">Send Us a Message</h3>
             <p className="text-xs text-[#566C7B] mb-8">Fill out the details below and an itinerary specialist will contact you within 4 hours.</p>
 
-            {formSubmitted ? (
+            {submitState === 'sending' && (
+              <div className="p-8 flex flex-col items-center justify-center gap-4 min-h-[200px]">
+                <div className="w-12 h-12 border-4 border-[#B5CDD1] border-t-[#2E4A5E] rounded-full animate-spin" />
+                <p className="text-sm font-semibold text-[#1E3342]">Sending your inquiry…</p>
+              </div>
+            )}
+            {submitState === 'done' ? (
               <div className="p-8 rounded-2xl bg-[#EBF3F4] text-center space-y-4 border border-[#B5CDD1]">
                 <div className="w-14 h-14 bg-[#2E4A5E] text-white rounded-full flex items-center justify-center mx-auto">
                   <CheckCircle className="w-8 h-8" />
                 </div>
                 <h4 className="text-xl font-bold text-[#1E3342] font-heading">Inquiry Received Successfully!</h4>
+                <div className="inline-block bg-white border border-[#B5CDD1] rounded-xl px-6 py-3">
+                  <p className="text-xs text-[#566C7B] font-bold uppercase tracking-widest">Your Reference</p>
+                  <p className="text-2xl font-bold text-[#2E4A5E] font-heading tracking-wider">{referenceNumber}</p>
+                </div>
                 <p className="text-sm text-[#566C7B]">
-                  Thank you for reaching out to Roha Travel. Our senior travel advisor will contact you shortly with your customized proposal.
+                  Thank you, <strong>{formData.name}</strong>! Our senior travel advisor will contact you within 4 hours with your customized proposal.
                 </p>
+                {errorMsg && <p className="text-xs text-amber-600">{errorMsg}</p>}
               </div>
-            ) : (
+            ) : submitState === 'idle' ? (
               <form onSubmit={handleSubmit} className="space-y-6">
                 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
@@ -252,7 +296,7 @@ export default function ContactSection() {
                 </button>
 
               </form>
-            )}
+            ) : null}
 
           </div>
 

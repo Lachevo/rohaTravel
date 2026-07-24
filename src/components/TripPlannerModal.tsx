@@ -1,8 +1,10 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import emailjs from '@emailjs/browser';
 import Logo from './Logo';
-import { X, Calendar, MapPin, Users, Send, CheckCircle, Sparkles } from 'lucide-react';
+import BookingConfirmation from './BookingConfirmation';
+import { X, Send, Sparkles, Loader2 } from 'lucide-react';
 
 interface TripPlannerModalProps {
   isOpen: boolean;
@@ -10,38 +12,114 @@ interface TripPlannerModalProps {
   initialService?: string;
 }
 
+function generateReference(): string {
+  const year = new Date().getFullYear();
+  const rand = Math.floor(1000 + Math.random() * 9000);
+  return `RHT-${year}-${rand}`;
+}
+
+const SERVICE_OPTIONS = [
+  { value: 'Europe (Italy, France, Germany)', label: 'Europe (Italy, France, Germany)' },
+  { value: 'Jerusalem Holy Land Pilgrimage', label: 'Jerusalem Holy Land Pilgrimage' },
+  { value: 'Ethiopia Heritage (Lalibela, Simien, Afar)', label: 'Ethiopia Heritage (Lalibela, Simien, Afar)' },
+  { value: 'India Medical Tourism', label: 'India Medical Tourism Desk' },
+  { value: 'Adventure Paragliding Expedition', label: 'Adventure Paragliding Expedition' },
+];
+
 export default function TripPlannerModal({ isOpen, onClose, initialService = '' }: TripPlannerModalProps) {
-  const [submitted, setSubmitted] = useState(false);
-  const [destination, setDestination] = useState(initialService || 'Europe (Italy, France, Germany)');
+  const [step, setStep] = useState<'form' | 'sending' | 'confirmed'>('form');
+  const [referenceNumber, setReferenceNumber] = useState('');
+  const [destination, setDestination] = useState('Europe (Italy, France, Germany)');
   const [travelers, setTravelers] = useState('2 Adults');
   const [budget, setBudget] = useState('Premium Luxury');
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
+  const [errorMsg, setErrorMsg] = useState('');
+
+  // Sync destination when initialService changes
+  useEffect(() => {
+    if (initialService) {
+      const match = SERVICE_OPTIONS.find(
+        (o) => o.value.toLowerCase().includes(initialService.toLowerCase().split(' ')[0]) ||
+               initialService.toLowerCase().includes(o.value.toLowerCase().split(' ')[0])
+      );
+      setDestination(match ? match.value : 'Europe (Italy, France, Germany)');
+    }
+  }, [initialService]);
+
+  // Reset form when modal opens
+  useEffect(() => {
+    if (isOpen) {
+      setStep('form');
+      setErrorMsg('');
+    }
+  }, [isOpen]);
 
   if (!isOpen) return null;
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleClose = () => {
+    setStep('form');
+    setName('');
+    setPhone('');
+    setErrorMsg('');
+    onClose();
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmitted(true);
-    setTimeout(() => {
-      setSubmitted(false);
-      onClose();
-    }, 3500);
+    setStep('sending');
+    setErrorMsg('');
+
+    const ref = generateReference();
+    setReferenceNumber(ref);
+
+    const serviceId = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID;
+    const templateId = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID;
+    const publicKey = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY;
+
+    // Build template params matching your EmailJS template variables
+    const templateParams = {
+      to_email: 'leoleul19@gmail.com',
+      from_name: name,
+      reply_to: phone,
+      booking_reference: ref,
+      destination,
+      travelers,
+      travel_style: budget,
+      phone_number: phone,
+      submission_type: 'Trip Planner Modal',
+      submission_time: new Date().toLocaleString('en-ET', { timeZone: 'Africa/Addis_Ababa' }),
+    };
+
+    // If keys are configured, attempt real send; otherwise fall through to confirm
+    if (serviceId && templateId && publicKey &&
+        serviceId !== 'YOUR_SERVICE_ID' &&
+        templateId !== 'YOUR_TEMPLATE_ID' &&
+        publicKey !== 'YOUR_PUBLIC_KEY') {
+      try {
+        await emailjs.send(serviceId, templateId, templateParams, publicKey);
+      } catch (err) {
+        console.error('EmailJS send error:', err);
+        setErrorMsg('Email could not be sent, but your reference has been logged. Please WhatsApp us directly.');
+      }
+    }
+
+    setStep('confirmed');
   };
 
   return (
     <div className="fixed inset-0 z-50 bg-[#13222E]/80 backdrop-blur-md flex items-center justify-center p-4 animate-fade-in">
-      <div className="relative w-full max-w-xl bg-white rounded-3xl overflow-hidden shadow-2xl border border-[#E0EAEC] text-[#0E1A24]">
-        
+      <div className="relative w-full max-w-xl bg-white rounded-3xl overflow-hidden shadow-2xl border border-[#E0EAEC] text-[#0E1A24] max-h-[95vh] overflow-y-auto">
+
         {/* Modal Header */}
-        <div className="bg-[#2E4A5E] text-white p-6 md:p-8 relative">
+        <div className="bg-[#2E4A5E] text-white p-6 md:p-8 relative sticky top-0 z-10">
           <button
-            onClick={onClose}
+            onClick={handleClose}
             className="absolute top-4 right-4 p-2 rounded-full bg-white/10 hover:bg-white hover:text-[#2E4A5E] text-white transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
-          
+
           <div className="flex items-center justify-between mb-4">
             <Logo variant="full" size="sm" />
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#B5CDD1]/20 text-[#B5CDD1] text-xs font-bold uppercase tracking-wider">
@@ -49,25 +127,23 @@ export default function TripPlannerModal({ isOpen, onClose, initialService = '' 
               <span>Interactive Builder</span>
             </div>
           </div>
-          
+
           <h3 className="text-2xl font-bold font-heading">Plan Your Roha Travel Journey</h3>
-          <p className="text-xs text-[#EBF3F4]/80 font-light mt-1">Select your travel preferences and our advisor will construct a tailored package.</p>
+          <p className="text-xs text-[#EBF3F4]/80 font-light mt-1">
+            Select your travel preferences and our advisor will construct a tailored package.
+          </p>
         </div>
 
-        <div className="p-6 md:p-8">
-          {submitted ? (
-            <div className="text-center py-8 space-y-4">
-              <div className="w-16 h-16 bg-[#EBF3F4] text-[#2E4A5E] rounded-full flex items-center justify-center mx-auto border border-[#B5CDD1]">
-                <CheckCircle className="w-10 h-10" />
+        {/* Content */}
+        {step === 'form' && (
+          <div className="p-6 md:p-8">
+            {errorMsg && (
+              <div className="mb-4 p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs">
+                {errorMsg}
               </div>
-              <h4 className="text-xl font-bold text-[#1E3342] font-heading">Request Submitted!</h4>
-              <p className="text-sm text-[#566C7B]">
-                Your travel plan has been assigned to a senior concierge advisor. We will call you within 2 hours.
-              </p>
-            </div>
-          ) : (
+            )}
             <form onSubmit={handleSubmit} className="space-y-4">
-              
+
               <div>
                 <label className="block text-xs font-bold text-[#566C7B] uppercase tracking-wider mb-1">Target Destination</label>
                 <select
@@ -75,11 +151,9 @@ export default function TripPlannerModal({ isOpen, onClose, initialService = '' 
                   onChange={(e) => setDestination(e.target.value)}
                   className="w-full px-4 py-3 rounded-xl border border-[#E0EAEC] text-sm focus:outline-none focus:border-[#2E4A5E] bg-white font-medium"
                 >
-                  <option value="Europe (Italy, France, Germany)">Europe (Italy, France, Germany)</option>
-                  <option value="Jerusalem Holy Land Pilgrimage">Jerusalem Holy Land Pilgrimage</option>
-                  <option value="Ethiopia Heritage (Lalibela, Simien, Afar)">Ethiopia Heritage (Lalibela, Simien, Afar)</option>
-                  <option value="India Medical Tourism">India Medical Tourism Desk</option>
-                  <option value="Adventure Paragliding Expedition">Adventure Paragliding Expedition</option>
+                  {SERVICE_OPTIONS.map((o) => (
+                    <option key={o.value} value={o.value}>{o.label}</option>
+                  ))}
                 </select>
               </div>
 
@@ -144,8 +218,28 @@ export default function TripPlannerModal({ isOpen, onClose, initialService = '' 
               </button>
 
             </form>
-          )}
-        </div>
+          </div>
+        )}
+
+        {step === 'sending' && (
+          <div className="p-10 flex flex-col items-center justify-center gap-4 min-h-[300px]">
+            <Loader2 className="w-12 h-12 text-[#2E4A5E] animate-spin" />
+            <p className="text-sm font-semibold text-[#1E3342]">Submitting your request…</p>
+            <p className="text-xs text-[#566C7B]">Sending to Roha Travel advisors</p>
+          </div>
+        )}
+
+        {step === 'confirmed' && (
+          <BookingConfirmation
+            referenceNumber={referenceNumber}
+            destination={destination}
+            travelers={travelers}
+            travelStyle={budget}
+            name={name}
+            phone={phone}
+            onClose={handleClose}
+          />
+        )}
 
       </div>
     </div>

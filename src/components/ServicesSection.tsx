@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import { 
   Plane, 
   Church, 
@@ -111,13 +112,13 @@ export default function ServicesSection({ onSelectService }: ServicesSectionProp
                     <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-[#B5CDD1]" /> Private wine tasting in Tuscany</li>
                     <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-[#B5CDD1]" /> 5-Star Boutique accommodation</li>
                   </ul>
-                  <button 
-                    onClick={() => onSelectService('Italy European Tour')}
+                  <Link
+                    href="/packages/italy"
                     className="w-full mt-2 btn-secondary justify-between text-xs py-3"
                   >
-                    <span>Inquire Package</span>
+                    <span>View Italy Package</span>
                     <ArrowUpRight className="w-4 h-4" />
-                  </button>
+                  </Link>
                 </div>
               </div>
 
@@ -148,13 +149,13 @@ export default function ServicesSection({ onSelectService }: ServicesSectionProp
                     <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-[#B5CDD1]" /> Express Schengen Visa assistance</li>
                     <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-[#B5CDD1]" /> Personal shopping guide</li>
                   </ul>
-                  <button 
-                    onClick={() => onSelectService('France Tour')}
+                  <Link
+                    href="/packages/france"
                     className="w-full mt-2 btn-secondary justify-between text-xs py-3"
                   >
-                    <span>Inquire Package</span>
+                    <span>View France Package</span>
                     <ArrowUpRight className="w-4 h-4" />
-                  </button>
+                  </Link>
                 </div>
               </div>
 
@@ -185,13 +186,13 @@ export default function ServicesSection({ onSelectService }: ServicesSectionProp
                     <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-[#B5CDD1]" /> Luxury train & chauffeur transfers</li>
                     <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-[#B5CDD1]" /> Full multi-city itinerary</li>
                   </ul>
-                  <button 
-                    onClick={() => onSelectService('Germany Tour')}
+                  <Link
+                    href="/packages/germany"
                     className="w-full mt-2 btn-secondary justify-between text-xs py-3"
                   >
-                    <span>Inquire Package</span>
+                    <span>View Germany Package</span>
                     <ArrowUpRight className="w-4 h-4" />
-                  </button>
+                  </Link>
                 </div>
               </div>
             </div>
@@ -232,13 +233,13 @@ export default function ServicesSection({ onSelectService }: ServicesSectionProp
                 </div>
 
                 <div className="pt-4">
-                  <button 
-                    onClick={() => onSelectService('Jerusalem Pilgrimage')}
+                  <Link
+                    href="/packages/jerusalem"
                     className="btn-mint py-4 px-8 text-sm font-bold shadow-lg"
                   >
-                    <span>Reserve Pilgrimage Seat</span>
+                    <span>View Jerusalem Package</span>
                     <ArrowUpRight className="w-4 h-4" />
-                  </button>
+                  </Link>
                 </div>
               </div>
 
@@ -292,13 +293,13 @@ export default function ServicesSection({ onSelectService }: ServicesSectionProp
                   <p className="text-sm text-white/80 max-w-xl font-light">
                     Explore the 11 monolithic medieval churches carved out of solid volcanic rock—the 8th wonder of the ancient world.
                   </p>
-                  <button 
-                    onClick={() => onSelectService('Lalibela Tour')}
+                  <Link
+                    href="/packages/lalibela"
                     className="inline-flex items-center gap-2 text-xs font-bold text-[#B5CDD1] hover:text-white pt-2"
                   >
-                    <span>View Itinerary Details</span>
+                    <span>View Lalibela Package</span>
                     <ArrowUpRight className="w-4 h-4" />
-                  </button>
+                  </Link>
                 </div>
               </div>
 
@@ -319,13 +320,13 @@ export default function ServicesSection({ onSelectService }: ServicesSectionProp
                   <p className="text-sm text-white/80 font-light">
                     Trek alongside rare Gelada baboons, Ethiopian wolves, and dramatic 1,500m mountain escarpments.
                   </p>
-                  <button 
-                    onClick={() => onSelectService('Simien Mountains Trek')}
+                  <Link
+                    href="/packages/simien"
                     className="inline-flex items-center gap-2 text-xs font-bold text-[#B5CDD1] hover:text-white pt-2"
                   >
-                    <span>View Itinerary Details</span>
+                    <span>View Simien Package</span>
                     <ArrowUpRight className="w-4 h-4" />
-                  </button>
+                  </Link>
                 </div>
               </div>
 
@@ -338,9 +339,9 @@ export default function ServicesSection({ onSelectService }: ServicesSectionProp
                 <p className="text-xs text-[#566C7B] leading-relaxed mb-4">
                   Discover ancient obelisks, royal tombs, and the legendary resting sanctuary of the Ark of the Covenant.
                 </p>
-                <button onClick={() => onSelectService('Axum Tour')} className="text-xs font-bold text-[#2E4A5E] hover:underline flex items-center gap-1">
-                  <span>Explore Axum</span> <ArrowUpRight className="w-3 h-3" />
-                </button>
+                <Link href="/packages/lalibela" onClick={() => {}} className="text-xs font-bold text-[#2E4A5E] hover:underline flex items-center gap-1">
+                  <span>Explore Lalibela</span> <ArrowUpRight className="w-3 h-3" />
+                </Link>
               </div>
 
               <div className="md:col-span-4 bg-white p-6 rounded-2xl border border-[#E0EAEC] shadow-sm hover:shadow-md transition-all">
@@ -351,9 +352,9 @@ export default function ServicesSection({ onSelectService }: ServicesSectionProp
                 <p className="text-xs text-[#566C7B] leading-relaxed mb-4">
                   Walk through Fasil Ghebbi, the Camelot of Africa, featuring 17th-century castles and imperial palaces.
                 </p>
-                <button onClick={() => onSelectService('Gondar Castle Tour')} className="text-xs font-bold text-[#2E4A5E] hover:underline flex items-center gap-1">
+                <Link href="/packages/simien" className="text-xs font-bold text-[#2E4A5E] hover:underline flex items-center gap-1">
                   <span>Explore Gondar</span> <ArrowUpRight className="w-3 h-3" />
-                </button>
+                </Link>
               </div>
 
               <div className="md:col-span-4 bg-white p-6 rounded-2xl border border-[#E0EAEC] shadow-sm hover:shadow-md transition-all">
@@ -364,9 +365,9 @@ export default function ServicesSection({ onSelectService }: ServicesSectionProp
                 <p className="text-xs text-[#566C7B] leading-relaxed mb-4">
                   Experience Earth&apos;s lowest volcanic salt desert, Erta Ale active lava lake, and neon hydrothermal springs.
                 </p>
-                <button onClick={() => onSelectService('Afar Expedition')} className="text-xs font-bold text-[#2E4A5E] hover:underline flex items-center gap-1">
+                <Link href="/packages/lalibela" className="text-xs font-bold text-[#2E4A5E] hover:underline flex items-center gap-1">
                   <span>Explore Afar</span> <ArrowUpRight className="w-3 h-3" />
-                </button>
+                </Link>
               </div>
 
             </div>
@@ -409,13 +410,13 @@ export default function ServicesSection({ onSelectService }: ServicesSectionProp
                   ))}
                 </div>
 
-                <button 
-                  onClick={() => onSelectService('India Medical Tourism')}
-                  className="btn-primary text-xs py-3.5 px-7"
-                >
-                  <span>Request Medical Desk Consultation</span>
-                  <ArrowUpRight className="w-4 h-4" />
-                </button>
+                  <Link
+                    href="/packages/india-medical"
+                    className="btn-primary text-xs py-3.5 px-7"
+                  >
+                    <span>View Medical Tourism Package</span>
+                    <ArrowUpRight className="w-4 h-4" />
+                  </Link>
               </div>
 
               <div className="lg:col-span-7 relative h-[450px] rounded-2xl overflow-hidden shadow-xl border border-[#E0EAEC]">
@@ -480,13 +481,13 @@ export default function ServicesSection({ onSelectService }: ServicesSectionProp
                   </div>
                 </div>
 
-                <button 
-                  onClick={() => onSelectService('Adventure Paragliding')}
-                  className="btn-mint py-3.5 px-7 text-xs font-bold"
-                >
-                  <span>Book Adventure Expedition</span>
-                  <ArrowUpRight className="w-4 h-4" />
-                </button>
+                  <Link
+                    href="/packages/adventure"
+                    className="btn-mint py-3.5 px-7 text-xs font-bold"
+                  >
+                    <span>View Adventure Package</span>
+                    <ArrowUpRight className="w-4 h-4" />
+                  </Link>
               </div>
 
             </div>
