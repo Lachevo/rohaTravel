@@ -27,8 +27,8 @@ export default function Home() {
     <main className="min-h-screen bg-[#F7FAFA]">
       <Navbar onOpenPlanner={() => handleOpenPlanner()} />
       <Hero onOpenPlanner={() => handleOpenPlanner()} />
-      <ServicesSection onSelectService={(s) => handleOpenPlanner(s)} />
       <WhyChooseUs />
+      <ServicesSection onSelectService={(s) => handleOpenPlanner(s)} />
       <DestinationGallery />
       <Testimonials />
       <CtaBanner onOpenPlanner={() => handleOpenPlanner()} />
