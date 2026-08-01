@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,600&family=Inter:wght@300;400;500;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -6,29 +6,44 @@
 
 :root {
   /* Brand Color Palette derived strictly from Roha Travel Logo */
-  --color-primary: #2E4A5E;        /* Deep Steel Blue */
-  --color-primary-dark: #1E3342;   /* Dark Midnight Steel */
-  --color-primary-deep: #13222E;   /* Deepest Navy Background */
-  --color-primary-light: #446780;  /* Muted Slate Accent */
-  
-  --color-secondary: #B5CDD1;      /* Powder Mint / Ice Blue */
-  --color-secondary-light: #EBF3F4;/* Very Light Powder Ice */
-  --color-secondary-dark: #8BAEB3; /* Darker Mint Accent */
-  --color-accent-gold: #D4AF37;    /* Subtle Metallic Gold Highlight */
+  --color-primary: #2E4A5E;
+  /* Deep Steel Blue */
+  --color-primary-dark: #1E3342;
+  /* Dark Midnight Steel */
+  --color-primary-deep: #13222E;
+  /* Deepest Navy Background */
+  --color-primary-light: #446780;
+  /* Muted Slate Accent */
+
+  --color-secondary: #B5CDD1;
+  /* Powder Mint / Ice Blue */
+  --color-secondary-light: #EBF3F4;
+  /* Very Light Powder Ice */
+  --color-secondary-dark: #8BAEB3;
+  /* Darker Mint Accent */
+  --color-accent-gold: #D4AF37;
+  /* Subtle Metallic Gold Highlight */
   --color-accent-gold-muted: #C5A059;
 
-  --color-bg-main: #F7FAFA;        /* Pristine Light Backdrop */
-  --color-bg-card: #FFFFFF;        /* Pure White Card Surface */
-  --color-bg-alt: #EFF4F5;         /* Subtle Neutral Section Tint */
+  --color-bg-main: #F7FAFA;
+  /* Pristine Light Backdrop */
+  --color-bg-card: #FFFFFF;
+  /* Pure White Card Surface */
+  --color-bg-alt: #EFF4F5;
+  /* Subtle Neutral Section Tint */
 
-  --color-text-main: #0E1A24;      /* Deep Slate Charcoal */
-  --color-text-muted: #566C7B;     /* Muted Slate Body */
-  --color-text-light: #8DA1AF;     /* Soft Light Text */
-  --color-border: #E0EAEC;         /* Soft Powder Border */
+  --color-text-main: #0E1A24;
+  /* Deep Slate Charcoal */
+  --color-text-muted: #566C7B;
+  /* Muted Slate Body */
+  --color-text-light: #8DA1AF;
+  /* Soft Light Text */
+  --color-border: #E0EAEC;
+  /* Soft Powder Border */
   --color-border-hover: #B5CDD1;
 
-  --font-heading: 'Playfair Display', Georgia, serif;
-  --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-heading: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
 
   --shadow-sm: 0 2px 8px rgba(46, 74, 94, 0.05);
   --shadow-md: 0 10px 30px rgba(46, 74, 94, 0.08);
@@ -58,9 +73,14 @@ body {
 }
 
 /* Typography Utilities */
-h1, h2, h3, h4, .font-heading {
+h1,
+h2,
+h3,
+h4,
+.font-heading {
   font-family: var(--font-heading);
-  letter-spacing: -0.01em;
+  letter-spacing: 0.01em;
+  font-weight: 600;
 }
 
 p {
@@ -219,21 +239,31 @@ p {
 ::-webkit-scrollbar {
   width: 10px;
 }
+
 ::-webkit-scrollbar-track {
   background: #EFF4F5;
 }
+
 ::-webkit-scrollbar-thumb {
   background: var(--color-secondary-dark);
   border-radius: 5px;
 }
+
 ::-webkit-scrollbar-thumb:hover {
   background: var(--color-primary);
 }
 
 /* Animations */
 @keyframes fadeIn {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .animate-fade-in {
