@@ -1,13 +1,16 @@
 'use client';
 
 import React from 'react';
-import { ArrowRight, Calendar, Compass, PhoneCall } from 'lucide-react';
+import { ArrowRight, Calendar, Compass } from 'lucide-react';
+import { useLanguage } from '@/context/LanguageContext';
 
 interface CtaBannerProps {
   onOpenPlanner: () => void;
 }
 
 export default function CtaBanner({ onOpenPlanner }: CtaBannerProps) {
+  const { t } = useLanguage();
+
   return (
     <section className="py-20 bg-[#F7FAFA] relative">
       <div className="container mx-auto px-4 md:px-8">
@@ -21,15 +24,15 @@ export default function CtaBanner({ onOpenPlanner }: CtaBannerProps) {
             <div className="lg:col-span-8 space-y-4">
               <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#B5CDD1]/20 text-[#B5CDD1] text-xs font-bold uppercase tracking-wider">
                 <Compass className="w-4 h-4" />
-                <span>Begin Your Journey</span>
+                <span>{t.ctaBanner.badge}</span>
               </span>
 
               <h2 className="text-3xl md:text-5xl font-bold font-heading leading-tight">
-                Ready for Your Next Journey?
+                {t.ctaBanner.title}
               </h2>
 
               <p className="text-[#EBF3F4]/80 text-base md:text-lg font-light max-w-2xl">
-                Contact our travel advisors today to craft your bespoke international vacation, spiritual pilgrimage, medical itinerary, or Ethiopian highland expedition.
+                {t.ctaBanner.description}
               </p>
             </div>
 
@@ -39,14 +42,14 @@ export default function CtaBanner({ onOpenPlanner }: CtaBannerProps) {
                 className="btn-mint py-4 px-8 text-sm font-bold shadow-xl justify-center"
               >
                 <Calendar className="w-5 h-5" />
-                <span>Plan Custom Itinerary</span>
+                <span>{t.ctaBanner.planBtn}</span>
               </button>
 
               <a
                 href="#contact"
                 className="btn-glass py-4 px-8 text-sm justify-center"
               >
-                <span>Contact Us Now</span>
+                <span>{t.ctaBanner.contactBtn}</span>
                 <ArrowRight className="w-5 h-5" />
               </a>
             </div>

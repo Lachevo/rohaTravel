@@ -28,12 +28,7 @@ export interface Translations {
     trust2: string;
     trust3: string;
   };
-  // Why Choose Us
-  whyChooseUs: {
-    badge: string;
-    title: string;
-    description: string;
-  };
+
   // Services Section
   services: {
     badge: string;
@@ -114,6 +109,47 @@ export interface Translations {
     successTitle: string;
     successMsg: string;
   };
+  // CTA Banner
+  ctaBanner: {
+    badge: string;
+    title: string;
+    description: string;
+    planBtn: string;
+    contactBtn: string;
+  };
+  // Destination Gallery
+  gallery: {
+    badge: string;
+    title: string;
+    description: string;
+    filterAll: string;
+    filterEurope: string;
+    filterJerusalem: string;
+    filterLalibela: string;
+    filterAxum: string;
+    filterAfar: string;
+    filterIndia: string;
+    filterAdventure: string;
+  };
+  // Testimonials
+  testimonials: {
+    badge: string;
+    title: string;
+    description: string;
+  };
+  // Why Choose Us — feature cards
+  whyChooseUs: {
+    badge: string;
+    title: string;
+    description: string;
+    f1Title: string; f1Sub: string; f1Desc: string; f1Badge: string;
+    f2Title: string; f2Sub: string; f2Desc: string; f2Badge: string;
+    f3Title: string; f3Sub: string; f3Desc: string; f3Badge: string;
+    f4Title: string; f4Sub: string; f4Desc: string; f4Badge: string;
+    f5Title: string; f5Sub: string; f5Desc: string; f5Badge: string;
+    f6Title: string; f6Sub: string; f6Desc: string; f6Badge: string;
+    rohaStd: string;
+  };
   // Footer
   footer: {
     desc: string;
@@ -171,6 +207,38 @@ export const dictionary: Record<Language, Translations> = {
       badge: 'Why Roha Travel',
       title: 'Your Trusted Companion For Seamless Travel',
       description: 'We handle every detail from visas and ticketing to luxury stays and local guides.',
+      f1Title: 'Trusted Travel Experts', f1Sub: 'Decades of Combined Excellence', f1Desc: 'Our senior travel specialists hold extensive regional and international travel expertise, ensuring every detail of your journey is flawlessly planned.', f1Badge: 'Certified Team',
+      f2Title: 'Personalized Itineraries', f2Sub: 'Tailored Exactly to Your Vision', f2Desc: 'No template trips. We craft bespoke daily schedules, accommodation selections, and local excursions based strictly on your individual style.', f2Badge: '100% Bespoke',
+      f3Title: 'Competitive Pricing', f3Sub: 'Luxury Without Compromise', f3Desc: 'Direct relationships with international airlines, hotels, and local ground operators allow us to offer institutional rate advantages.', f3Badge: 'Best Value Guarantee',
+      f4Title: 'Seamless Visa Assistance', f4Sub: 'Hassle-Free Documentation', f4Desc: 'Comprehensive guidance for Schengen, Israel, India medical, and international visa applications with maximum approval success rates.', f4Badge: 'Fast Track',
+      f5Title: '24/7 Customer Support', f5Sub: 'Always by Your Side', f5Desc: 'From pre-departure briefings to dedicated on-trip concierge assistance, our support desk operates around the clock in multiple languages.', f5Badge: '24/7 Concierge',
+      f6Title: 'Reliable Travel Partners', f6Sub: 'Global Vetted Network', f6Desc: 'We collaborate exclusively with certified international tour operators, insured transport providers, and top-tier hospitality groups.', f6Badge: 'Verified Partners',
+      rohaStd: 'Roha Standard',
+    },
+    ctaBanner: {
+      badge: 'Begin Your Journey',
+      title: 'Ready for Your Next Journey?',
+      description: 'Contact our travel advisors today to craft your bespoke international vacation, spiritual pilgrimage, medical itinerary, or Ethiopian highland expedition.',
+      planBtn: 'Plan Custom Itinerary',
+      contactBtn: 'Contact Us Now',
+    },
+    gallery: {
+      badge: 'Visual Portfolio',
+      title: 'Curated Destination Gallery',
+      description: 'Glimpse into the extraordinary landscapes, cultural sanctuaries, and high-altitude adventures waiting for you.',
+      filterAll: 'All Locations',
+      filterEurope: 'Europe',
+      filterJerusalem: 'Jerusalem',
+      filterLalibela: 'Lalibela',
+      filterAxum: 'Axum',
+      filterAfar: 'Afar',
+      filterIndia: 'India',
+      filterAdventure: 'Adventure',
+    },
+    testimonials: {
+      badge: 'Verified Traveler Stories',
+      title: 'Stories From Our Valued Journeys',
+      description: 'Read authentic experiences shared by travelers who trusted Roha Travel with their international holidays, pilgrimages, and medical trips.',
     },
     services: {
       badge: 'Bespoke Travel Solutions',
@@ -303,6 +371,38 @@ export const dictionary: Record<Language, Translations> = {
       badge: 'ለምን ሮሃ ትራቭል?',
       title: 'ለተሟላና አስተማማኝ ጉዞዎ የታመነ አጋር',
       description: 'ከቪዛ እና ከአየር መንገድ ቲኬት ጀምሮ እስከ የቅንጦት ሆቴሎችና አስጎብኚዎች ድረስ ሁሉንም በዝርዝር እናመቻቻለን።',
+      f1Title: 'የታመኑ የጉዞ ባለሙያዎች', f1Sub: 'አስርተ ዓመታት ተደማምሮ', f1Desc: 'ሲኒየር የጉዞ ባለሙያዎቻችን ሰፊ ክልላዊ እና ዓለም አቀፋዊ የጉዞ ልምድ አላቸው፤ የጉዞዎ ሁሉም ዝርዝር በጥንቃቄ ይታቀዳል።', f1Badge: 'የምስክር ወረቀት ያለው ቡድን',
+      f2Title: 'ልዩ የጉዞ ፕሮግራሞች', f2Sub: 'ለእርስዎ ፍላጎት ብቻ', f2Desc: 'ቅጥ ያለው ጉዞ አይደለም። ለዕለት ዕቅድ፣ ለሆቴል ምርጫ እና ለአካባቢ ጉዞ ሙሉ ልዩ ፕሮግራም እናዘጋጃለን።', f2Badge: '100% ልዩ',
+      f3Title: 'ተወዳዳሪ ዋጋ', f3Sub: 'ቅንጦት ሳይቀንስ', f3Desc: 'ከዓለም አቀፍ አየር መንገዶች፣ ሆቴሎችና የአካባቢ ኦፕሬተሮች ጋር ቀጥተኛ ግንኙነት ስላለን ምርጥ ዋጋ እናቀርባለን።', f3Badge: 'ምርጥ ዋጋ ዋስትና',
+      f4Title: 'ቀላል የቪዛ ድጋፍ', f4Sub: 'ምንም ውጥረት የሌለው', f4Desc: 'ለሼንገን፣ ለእስራኤል፣ ለህንድ ህክምና እና ለዓለም አቀፍ ቪዛ ሙሉ ድጋፍ — ከፍተኛ ሥኬት።', f4Badge: 'ፈጣን ቪዛ',
+      f5Title: '24/7 የደንበኛ ድጋፍ', f5Sub: 'ሁልጊዜ ጎናችሁ', f5Desc: 'ከጉዞ በፊት ዝግጅት እስከ ጉዞ ላይ ኮንሺዬርዝ ድጋፍ፣ ሰዓቱ ሳይወሰን ብዙ ቋንቋ ድጋፍ እናቀርባለን።', f5Badge: '24/7 ኮንሺዬርዝ',
+      f6Title: 'አስተማማኝ የጉዞ አጋሮች', f6Sub: 'ዓለም አቀፍ ሰፊ አውታር', f6Desc: 'ከተረጋገጡ ዓለም አቀፍ ኦፕሬተሮች፣ ከተደበቁ ትራንስፖርት አቅራቢዎችና ከፍተኛ ደረጃ ሆቴሎች ጋር ብቻ እንሰራለን።', f6Badge: 'የተረጋገጡ አጋሮች',
+      rohaStd: 'የሮሃ ደረጃ',
+    },
+    ctaBanner: {
+      badge: 'ጉዞዎን ይጀምሩ',
+      title: 'ለቀጣዩ ጉዞዎ ዝግጁ ናቸው?',
+      description: 'ዛሬ ከጉዞ አማካሪዎቻችን ጋር ተናጋሩ — ዓለም አቀፍ፣ ቅዱስ ስፍራ፣ ህክምና ወይም የኢትዮጵያ ጀብዱ ጉዞ ያቅዱ።',
+      planBtn: 'ልዩ ጉዞ አቅድ',
+      contactBtn: 'አሁኑኑ ያግኙን',
+    },
+    gallery: {
+      badge: 'የፎቶ ፖርትፎሊዮ',
+      title: 'የተዋቀሩ የመድረሻ ፎቶዎች',
+      description: 'ልዩ ተፈጥሮዎችን፣ ባህላዊ ቦታዎችን እና ጀብዱ ጉዞዎችን ቅድሚያ ይዩ።',
+      filterAll: 'ሁሉም',
+      filterEurope: 'አውሮፓ',
+      filterJerusalem: 'ኢየሩሳሌም',
+      filterLalibela: 'ላሊበላ',
+      filterAxum: 'አክሱም',
+      filterAfar: 'አፋር',
+      filterIndia: 'ህንድ',
+      filterAdventure: 'ጀብዱ',
+    },
+    testimonials: {
+      badge: 'የተረጋገጡ የተጓዦች ታሪኮች',
+      title: 'ከተጓዦቻችን የሰማናቸው ታሪኮች',
+      description: 'ሮሃ ትራቭልን ላመኑ ተጓዦች ትክክለኛ ልምዶቻቸውን ያንብቡ።',
     },
     services: {
       badge: 'ልዩ የጉዞ አማራጮች',

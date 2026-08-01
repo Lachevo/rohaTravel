@@ -9,54 +9,21 @@ import {
   Headphones, 
   Handshake, 
   ShieldCheck, 
-  Award,
   Sparkles 
 } from 'lucide-react';
+import { useLanguage } from '@/context/LanguageContext';
 
 export default function WhyChooseUs() {
+  const { t } = useLanguage();
+  const w = t.whyChooseUs;
+
   const features = [
-    {
-      icon: Users,
-      title: 'Trusted Travel Experts',
-      subtitle: 'Decades of Combined Excellence',
-      description: 'Our senior travel specialists hold extensive regional and international travel expertise, ensuring every detail of your journey is flawlessly planned.',
-      badge: 'Certified Team'
-    },
-    {
-      icon: Compass,
-      title: 'Personalized Itineraries',
-      subtitle: 'Tailored Exactly to Your Vision',
-      description: 'No template trips. We craft bespoke daily schedules, accommodation selections, and local excursions based strictly on your individual style.',
-      badge: '100% Bespoke'
-    },
-    {
-      icon: Tag,
-      title: 'Competitive Pricing',
-      subtitle: 'Luxury Without Compromise',
-      description: 'Direct relationships with international airlines, hotels, and local ground operators allow us to offer institutional rate advantages.',
-      badge: 'Best Value Guarantee'
-    },
-    {
-      icon: FileCheck,
-      title: 'Seamless Visa Assistance',
-      subtitle: 'Hassle-Free Documentation',
-      description: 'Comprehensive guidance for Schengen, Israel, India medical, and international visa applications with maximum approval success rates.',
-      badge: 'Fast Track'
-    },
-    {
-      icon: Headphones,
-      title: '24/7 Customer Support',
-      subtitle: 'Always by Your Side',
-      description: 'From pre-departure briefings to dedicated on-trip concierge assistance, our support desk operates around the clock in multiple languages.',
-      badge: '24/7 Concierge'
-    },
-    {
-      icon: Handshake,
-      title: 'Reliable Travel Partners',
-      subtitle: 'Global Vetted Network',
-      description: 'We collaborate exclusively with certified international tour operators, insured transport providers, and top-tier hospitality groups.',
-      badge: 'Verified Partners'
-    },
+    { icon: Users,     title: w.f1Title, subtitle: w.f1Sub, description: w.f1Desc, badge: w.f1Badge },
+    { icon: Compass,   title: w.f2Title, subtitle: w.f2Sub, description: w.f2Desc, badge: w.f2Badge },
+    { icon: Tag,       title: w.f3Title, subtitle: w.f3Sub, description: w.f3Desc, badge: w.f3Badge },
+    { icon: FileCheck, title: w.f4Title, subtitle: w.f4Sub, description: w.f4Desc, badge: w.f4Badge },
+    { icon: Headphones,title: w.f5Title, subtitle: w.f5Sub, description: w.f5Desc, badge: w.f5Badge },
+    { icon: Handshake, title: w.f6Title, subtitle: w.f6Sub, description: w.f6Desc, badge: w.f6Badge },
   ];
 
   return (
@@ -72,15 +39,15 @@ export default function WhyChooseUs() {
         <div className="text-center max-w-3xl mx-auto mb-20 space-y-4">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-[#B5CDD1]/30 text-[#B5CDD1] text-xs font-bold uppercase tracking-wider">
             <Sparkles className="w-4 h-4 text-[#D4AF37]" />
-            <span>The Roha Distinction</span>
+            <span>{w.badge}</span>
           </div>
 
           <h2 className="text-3xl md:text-5xl font-bold font-heading leading-tight">
-            Why Discerning Travelers Choose Roha Travel
+            {w.title}
           </h2>
 
           <p className="text-[#EBF3F4]/80 text-base md:text-lg font-light max-w-2xl mx-auto">
-            We combine Ethiopian warmth and cultural depth with international luxury standards to deliver unmatched travel experiences.
+            {w.description}
           </p>
         </div>
 
@@ -117,7 +84,7 @@ export default function WhyChooseUs() {
                 </div>
 
                 <div className="pt-6 mt-6 border-t border-white/10 flex items-center justify-between">
-                  <span className="text-[11px] font-semibold text-white/50">Roha Standard</span>
+                  <span className="text-[11px] font-semibold text-white/50">{w.rohaStd}</span>
                   <ShieldCheck className="w-4 h-4 text-[#B5CDD1]/70" />
                 </div>
               </div>

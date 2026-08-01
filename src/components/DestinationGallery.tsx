@@ -3,107 +3,120 @@
 import React, { useState } from 'react';
 import Image from 'next/image';
 import { Camera, X, Maximize2, MapPin, Tag } from 'lucide-react';
+import { useLanguage } from '@/context/LanguageContext';
 
 interface GalleryItem {
   id: number;
-  title: string;
+  titleKey: string;
   category: 'europe' | 'jerusalem' | 'india' | 'lalibela' | 'axum' | 'afar' | 'adventure';
   location: string;
   image: string;
-  span: string; // Tailwind grid span class
-  description: string;
+  span: string;
+  descriptionKey: string;
 }
 
 export default function DestinationGallery() {
+  const { t } = useLanguage();
   const [selectedFilter, setSelectedFilter] = useState<string>('all');
   const [activeItem, setActiveItem] = useState<GalleryItem | null>(null);
 
   const items: GalleryItem[] = [
     {
       id: 1,
-      title: 'Positano Coastal Beauty',
+      titleKey: 'Positano Coastal Beauty',
       category: 'europe',
       location: 'Amalfi Coast, Italy',
       image: '/hero_bg.jpg',
       span: 'md:col-span-8 md:row-span-2 h-[420px]',
-      description: 'Cliffside colorful villas cascading down to Mediterranean turquoise waters.'
+      descriptionKey: 'Cliffside colorful villas cascading down to Mediterranean turquoise waters.'
     },
     {
       id: 2,
-      title: 'Lalibela Rock Sanctuary',
+      titleKey: 'Lalibela Rock Sanctuary',
       category: 'lalibela',
       location: 'Lalibela, Ethiopia',
       image: '/lalibela.jpg',
       span: 'md:col-span-4 md:row-span-1 h-[250px]',
-      description: 'The iconic cross-shaped Church of St. George carved into volcanic rock.'
+      descriptionKey: 'The iconic cross-shaped Church of St. George carved into volcanic rock.'
     },
     {
       id: 3,
-      title: 'Jerusalem Golden Roofs',
+      titleKey: 'Jerusalem Golden Roofs',
       category: 'jerusalem',
       location: 'Old City, Jerusalem',
       image: '/jerusalem.jpg',
       span: 'md:col-span-4 md:row-span-2 h-[420px]',
-      description: 'Ancient sacred skyline of Holy Sepulchre and Mount of Olives.'
+      descriptionKey: 'Ancient sacred skyline of Holy Sepulchre and Mount of Olives.'
     },
     {
       id: 4,
-      title: 'Simien Highland Escarpments',
+      titleKey: 'Simien Highland Escarpments',
       category: 'adventure',
       location: 'Simien Mountains, Ethiopia',
       image: '/simien.jpg',
       span: 'md:col-span-4 md:row-span-1 h-[250px]',
-      description: 'Majestic African highland peaks and endangered gelada wildlife.'
+      descriptionKey: 'Majestic African highland peaks and endangered gelada wildlife.'
     },
     {
       id: 5,
-      title: 'World-Class India Healthcare',
+      titleKey: 'World-Class India Healthcare',
       category: 'india',
       location: 'Agra / Delhi, India',
       image: '/india.jpg',
       span: 'md:col-span-4 md:row-span-1 h-[250px]',
-      description: 'JCI-accredited super specialty medical complexes surrounded by greenery.'
+      descriptionKey: 'JCI-accredited super specialty medical complexes surrounded by greenery.'
     },
     {
       id: 6,
-      title: 'Paragliding Mountain Flight',
+      titleKey: 'Paragliding Mountain Flight',
       category: 'adventure',
       location: 'Rift Valley Escarpment',
       image: '/paragliding.jpg',
       span: 'md:col-span-4 md:row-span-1 h-[250px]',
-      description: 'Tandem aerial flights soaring over dramatic green valleys.'
+      descriptionKey: 'Tandem aerial flights soaring over dramatic green valleys.'
     },
     {
       id: 7,
-      title: 'Eiffel Tower Romance',
+      titleKey: 'Eiffel Tower Romance',
       category: 'europe',
       location: 'Paris, France',
       image: 'https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=800&q=80',
       span: 'md:col-span-4 md:row-span-1 h-[250px]',
-      description: 'Blue hour over Seine river with shimmering Paris skyline.'
+      descriptionKey: 'Blue hour over Seine river with shimmering Paris skyline.'
     },
     {
       id: 8,
-      title: 'Axum Stelae Obelisks',
+      titleKey: 'Axum Stelae Obelisks',
       category: 'axum',
       location: 'Axum Ancient Kingdom',
       image: 'https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?auto=format&fit=crop&w=800&q=80',
       span: 'md:col-span-4 md:row-span-1 h-[250px]',
-      description: 'Towering ancient stone monuments of the Axumite Empire.'
+      descriptionKey: 'Towering ancient stone monuments of the Axumite Empire.'
     },
     {
       id: 9,
-      title: 'Danakil Salt Depression',
+      titleKey: 'Danakil Salt Depression',
       category: 'afar',
       location: 'Afar Region, Ethiopia',
       image: 'https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=800&q=80',
       span: 'md:col-span-4 md:row-span-1 h-[250px]',
-      description: 'Vivid yellow sulfur springs and alien geothermal landscapes.'
+      descriptionKey: 'Vivid yellow sulfur springs and alien geothermal landscapes.'
     }
   ];
 
-  const filteredItems = selectedFilter === 'all' 
-    ? items 
+  const filters = [
+    { id: 'all', label: t.gallery.filterAll },
+    { id: 'europe', label: t.gallery.filterEurope },
+    { id: 'jerusalem', label: t.gallery.filterJerusalem },
+    { id: 'lalibela', label: t.gallery.filterLalibela },
+    { id: 'axum', label: t.gallery.filterAxum },
+    { id: 'afar', label: t.gallery.filterAfar },
+    { id: 'india', label: t.gallery.filterIndia },
+    { id: 'adventure', label: t.gallery.filterAdventure },
+  ];
+
+  const filteredItems = selectedFilter === 'all'
+    ? items
     : items.filter(item => item.category === selectedFilter);
 
   return (
@@ -114,28 +127,19 @@ export default function DestinationGallery() {
         <div className="text-center max-w-3xl mx-auto mb-12 space-y-4">
           <span className="section-badge">
             <Camera className="w-4 h-4 text-[#2E4A5E]" />
-            Visual Portfolio
+            {t.gallery.badge}
           </span>
           <h2 className="section-title">
-            Curated Destination Gallery
+            {t.gallery.title}
           </h2>
           <p className="section-description mx-auto">
-            Glimpse into the extraordinary landscapes, cultural sanctuaries, and high-altitude adventures waiting for you.
+            {t.gallery.description}
           </p>
         </div>
 
         {/* Filter Buttons */}
         <div className="flex flex-wrap justify-center gap-2 mb-12">
-          {[
-            { id: 'all', label: 'All Locations' },
-            { id: 'europe', label: 'Europe' },
-            { id: 'jerusalem', label: 'Jerusalem' },
-            { id: 'lalibela', label: 'Lalibela' },
-            { id: 'axum', label: 'Axum' },
-            { id: 'afar', label: 'Afar' },
-            { id: 'india', label: 'India' },
-            { id: 'adventure', label: 'Adventure' },
-          ].map(filter => (
+          {filters.map(filter => (
             <button
               key={filter.id}
               onClick={() => setSelectedFilter(filter.id)}
@@ -160,7 +164,7 @@ export default function DestinationGallery() {
             >
               <Image
                 src={item.image}
-                alt={item.title}
+                alt={item.titleKey}
                 fill
                 className="object-cover group-hover:scale-110 transition-transform duration-700"
               />
@@ -175,9 +179,9 @@ export default function DestinationGallery() {
                   <MapPin className="w-3.5 h-3.5" />
                   <span>{item.location}</span>
                 </div>
-                <h3 className="text-xl font-bold font-heading">{item.title}</h3>
+                <h3 className="text-xl font-bold font-heading">{item.titleKey}</h3>
                 <p className="text-xs text-white/80 line-clamp-1 font-light opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                  {item.description}
+                  {item.descriptionKey}
                 </p>
               </div>
             </div>
@@ -199,7 +203,7 @@ export default function DestinationGallery() {
               <div className="relative h-[450px]">
                 <Image
                   src={activeItem.image}
-                  alt={activeItem.title}
+                  alt={activeItem.titleKey}
                   fill
                   className="object-cover"
                 />
@@ -210,8 +214,8 @@ export default function DestinationGallery() {
                   <Tag className="w-4 h-4" />
                   <span>{activeItem.category} • {activeItem.location}</span>
                 </div>
-                <h3 className="text-2xl font-bold font-heading text-white">{activeItem.title}</h3>
-                <p className="text-sm text-white/80 font-light leading-relaxed">{activeItem.description}</p>
+                <h3 className="text-2xl font-bold font-heading text-white">{activeItem.titleKey}</h3>
+                <p className="text-sm text-white/80 font-light leading-relaxed">{activeItem.descriptionKey}</p>
               </div>
 
             </div>

@@ -2,15 +2,18 @@
 
 import React, { useState, useEffect } from 'react';
 import { Star, Quote, ChevronLeft, ChevronRight, MessageSquare } from 'lucide-react';
+import { useLanguage } from '@/context/LanguageContext';
 
 export default function Testimonials() {
+  const { t } = useLanguage();
+
   const reviews = [
     {
       id: 1,
       name: 'Dr. Samuel Tadesse',
       role: 'Cardiac Surgery Patient Traveler',
       trip: 'Medical Tourism to India',
-      text: 'Roha Travel took complete care of my father’s complex valve replacement journey to Apollo Delhi. From visa approvals within 48 hours to airport pick-ups and hospital liaison, they turned a stressful situation into a smooth healing experience.',
+      text: "Roha Travel took complete care of my father\u2019s complex valve replacement journey to Apollo Delhi. From visa approvals within 48 hours to airport pick-ups and hospital liaison, they turned a stressful situation into a smooth healing experience.",
       stars: 5,
       date: 'June 2026'
     },
@@ -73,15 +76,15 @@ export default function Testimonials() {
         <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-[#B5CDD1]/30 text-[#B5CDD1] text-xs font-bold uppercase tracking-wider">
             <MessageSquare className="w-4 h-4" />
-            <span>Verified Traveler Stories</span>
+            <span>{t.testimonials.badge}</span>
           </div>
 
           <h2 className="text-3xl md:text-5xl font-bold font-heading">
-            Stories From Our Valued Journeys
+            {t.testimonials.title}
           </h2>
 
           <p className="text-[#EBF3F4]/80 text-base font-light max-w-xl mx-auto">
-            Read authentic experiences shared by travelers who trusted Roha Travel with their international holidays, pilgrimages, and medical trips.
+            {t.testimonials.description}
           </p>
         </div>
 
@@ -162,4 +165,3 @@ export default function Testimonials() {
     </section>
   );
 }
-
