@@ -24,7 +24,7 @@ export default function Hero({ onOpenPlanner }: HeroProps) {
   return (
     <section id="home" className="relative min-h-screen flex items-center justify-center pt-28 pb-16 overflow-hidden bg-[#13222E]">
       {/* Background Image with Dark Steel Overlay */}
-      <div 
+      <div
         className="absolute inset-0 z-0 bg-cover bg-center bg-no-repeat transition-transform duration-1000 transform scale-105"
         style={{ backgroundImage: `url('/hero_bg.jpg')` }}
       >
@@ -35,12 +35,8 @@ export default function Hero({ onOpenPlanner }: HeroProps) {
 
       <div className="container relative z-10 mx-auto px-4 md:px-8">
         <div className="max-w-4xl mx-auto text-center space-y-6">
-          
-          {/* Luxury Badge */}
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 backdrop-blur-md border border-[#B5CDD1]/30 text-[#B5CDD1] text-xs md:text-sm font-medium uppercase tracking-widest animate-fade-in">
-            <Sparkles className="w-4 h-4 text-[#D4AF37]" />
-            <span>{t.hero.badge}</span>
-          </div>
+
+          <br />
 
           {/* Headline */}
           <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold text-white font-heading leading-tight tracking-tight drop-shadow-md">
@@ -68,12 +64,12 @@ export default function Hero({ onOpenPlanner }: HeroProps) {
           {/* Interactive Search / Filter Bar */}
           <div className="pt-8">
             <form onSubmit={handleSearch} className="bg-white/95 backdrop-blur-xl p-4 md:p-6 rounded-2xl md:rounded-full shadow-2xl border border-[#B5CDD1]/40 text-left max-w-3xl mx-auto grid grid-cols-1 sm:grid-cols-3 gap-4 items-center">
-              
+
               <div className="flex items-center gap-3 px-3 py-2 border-b sm:border-b-0 sm:border-r border-gray-200">
                 <MapPin className="w-5 h-5 text-[#2E4A5E]" />
                 <div className="w-full">
                   <label className="block text-xs uppercase font-bold text-[#566C7B] tracking-wider">{t.hero.destLabel}</label>
-                  <select 
+                  <select
                     value={selectedDestination}
                     onChange={(e) => setSelectedDestination(e.target.value)}
                     className="w-full text-sm font-semibold text-[#0E1A24] bg-transparent focus:outline-none cursor-pointer"
@@ -92,7 +88,7 @@ export default function Hero({ onOpenPlanner }: HeroProps) {
                 <Globe className="w-5 h-5 text-[#2E4A5E]" />
                 <div className="w-full">
                   <label className="block text-xs uppercase font-bold text-[#566C7B] tracking-wider">{t.hero.categoryLabel}</label>
-                  <select 
+                  <select
                     value={selectedCategory}
                     onChange={(e) => setSelectedCategory(e.target.value)}
                     className="w-full text-sm font-semibold text-[#0E1A24] bg-transparent focus:outline-none cursor-pointer"
