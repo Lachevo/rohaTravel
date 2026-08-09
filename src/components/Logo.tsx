@@ -14,14 +14,14 @@ export default function Logo({
   size = 'md',
 }: LogoProps) {
   const sizeMap = {
-    sm:  { width: 80,  height: 80,  containerClass: 'h-16 w-16'  },
-    md:  { width: 110, height: 110, containerClass: 'h-24 w-24'  },
-    lg:  { width: 140, height: 140, containerClass: 'h-32 w-32'  },
-    xl:  { width: 180, height: 180, containerClass: 'h-40 w-40'  },
+    sm: { width: 80, height: 80, containerClass: 'h-16 w-16' },
+    md: { width: 110, height: 110, containerClass: 'h-24 w-24' },
+    lg: { width: 140, height: 140, containerClass: 'h-32 w-32' },
+    xl: { width: 180, height: 180, containerClass: 'h-40 w-40' },
   };
 
   const currentSize = sizeMap[size] || sizeMap.md;
-  const logoSrc = variant === 'icon' ? '/logo.png' : '/full-logo.png';
+  const logoSrc = '/full-logo.png';
 
   return (
     <div className={`inline-flex items-center transition-all duration-500 ${className} group`}>
