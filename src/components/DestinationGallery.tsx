@@ -23,84 +23,84 @@ export default function DestinationGallery() {
   const items: GalleryItem[] = [
     {
       id: 1,
-      titleKey: 'Positano Coastal Beauty',
+      titleKey: t.gallery.items.i1Title,
       category: 'europe',
-      location: 'Amalfi Coast, Italy',
+      location: t.gallery.items.i1Loc,
       image: '/hero_bg.jpg',
       span: 'md:col-span-8 md:row-span-2 h-[420px]',
-      descriptionKey: 'Cliffside colorful villas cascading down to Mediterranean turquoise waters.'
+      descriptionKey: t.gallery.items.i1Desc
     },
     {
       id: 2,
-      titleKey: 'Lalibela Rock Sanctuary',
+      titleKey: t.gallery.items.i2Title,
       category: 'lalibela',
-      location: 'Lalibela, Ethiopia',
+      location: t.gallery.items.i2Loc,
       image: '/lalibela.jpg',
       span: 'md:col-span-4 md:row-span-1 h-[250px]',
-      descriptionKey: 'The iconic cross-shaped Church of St. George carved into volcanic rock.'
+      descriptionKey: t.gallery.items.i2Desc
     },
     {
       id: 3,
-      titleKey: 'Jerusalem Golden Roofs',
+      titleKey: t.gallery.items.i3Title,
       category: 'jerusalem',
-      location: 'Old City, Jerusalem',
+      location: t.gallery.items.i3Loc,
       image: '/jerusalem.jpg',
       span: 'md:col-span-4 md:row-span-2 h-[420px]',
-      descriptionKey: 'Ancient sacred skyline of Holy Sepulchre and Mount of Olives.'
+      descriptionKey: t.gallery.items.i3Desc
     },
     {
       id: 4,
-      titleKey: 'Simien Highland Escarpments',
+      titleKey: t.gallery.items.i4Title,
       category: 'adventure',
-      location: 'Simien Mountains, Ethiopia',
+      location: t.gallery.items.i4Loc,
       image: '/simien.jpg',
       span: 'md:col-span-4 md:row-span-1 h-[250px]',
-      descriptionKey: 'Majestic African highland peaks and endangered gelada wildlife.'
+      descriptionKey: t.gallery.items.i4Desc
     },
     {
       id: 5,
-      titleKey: 'World-Class India Healthcare',
+      titleKey: t.gallery.items.i5Title,
       category: 'india',
-      location: 'Agra / Delhi, India',
+      location: t.gallery.items.i5Loc,
       image: '/india.jpg',
       span: 'md:col-span-4 md:row-span-1 h-[250px]',
-      descriptionKey: 'JCI-accredited super specialty medical complexes surrounded by greenery.'
+      descriptionKey: t.gallery.items.i5Desc
     },
     {
       id: 6,
-      titleKey: 'Paragliding Mountain Flight',
+      titleKey: t.gallery.items.i6Title,
       category: 'adventure',
-      location: 'Rift Valley Escarpment',
+      location: t.gallery.items.i6Loc,
       image: '/paragliding.jpg',
       span: 'md:col-span-4 md:row-span-1 h-[250px]',
-      descriptionKey: 'Tandem aerial flights soaring over dramatic green valleys.'
+      descriptionKey: t.gallery.items.i6Desc
     },
     {
       id: 7,
-      titleKey: 'Eiffel Tower Romance',
+      titleKey: t.gallery.items.i7Title,
       category: 'europe',
-      location: 'Paris, France',
+      location: t.gallery.items.i7Loc,
       image: 'https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=800&q=80',
       span: 'md:col-span-4 md:row-span-1 h-[250px]',
-      descriptionKey: 'Blue hour over Seine river with shimmering Paris skyline.'
+      descriptionKey: t.gallery.items.i7Desc
     },
     {
       id: 8,
-      titleKey: 'Axum Stelae Obelisks',
+      titleKey: t.gallery.items.i8Title,
       category: 'axum',
-      location: 'Axum Ancient Kingdom',
+      location: t.gallery.items.i8Loc,
       image: 'https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?auto=format&fit=crop&w=800&q=80',
       span: 'md:col-span-4 md:row-span-1 h-[250px]',
-      descriptionKey: 'Towering ancient stone monuments of the Axumite Empire.'
+      descriptionKey: t.gallery.items.i8Desc
     },
     {
       id: 9,
-      titleKey: 'Danakil Salt Depression',
+      titleKey: t.gallery.items.i9Title,
       category: 'afar',
-      location: 'Afar Region, Ethiopia',
+      location: t.gallery.items.i9Loc,
       image: 'https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=800&q=80',
       span: 'md:col-span-4 md:row-span-1 h-[250px]',
-      descriptionKey: 'Vivid yellow sulfur springs and alien geothermal landscapes.'
+      descriptionKey: t.gallery.items.i9Desc
     }
   ];
 

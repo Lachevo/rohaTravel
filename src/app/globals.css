@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+Ethiopic:wght@300;400;500;600;700;800&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -42,8 +42,8 @@
   /* Soft Powder Border */
   --color-border-hover: #B5CDD1;
 
-  --font-heading: 'Inter', system-ui, -apple-system, sans-serif;
-  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-heading: 'Inter', 'Noto Sans Ethiopic', var(--font-amharic), system-ui, -apple-system, sans-serif;
+  --font-body: 'Inter', 'Noto Sans Ethiopic', var(--font-amharic), system-ui, -apple-system, sans-serif;
 
   --shadow-sm: 0 2px 8px rgba(46, 74, 94, 0.05);
   --shadow-md: 0 10px 30px rgba(46, 74, 94, 0.08);

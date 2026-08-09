@@ -26,8 +26,8 @@ const config: Config = {
         },
       },
       fontFamily: {
-        heading: ['Inter', 'system-ui', 'sans-serif'],
-        sans: ['Inter', 'system-ui', 'sans-serif'],
+        heading: ['Inter', 'var(--font-amharic)', 'Noto Sans Ethiopic', 'system-ui', 'sans-serif'],
+        sans: ['Inter', 'var(--font-amharic)', 'Noto Sans Ethiopic', 'system-ui', 'sans-serif'],
       },
     },
   },

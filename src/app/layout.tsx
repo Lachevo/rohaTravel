@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Inter } from 'next/font/google';
+import { Inter, Noto_Sans_Ethiopic } from 'next/font/google';
 import './globals.css';
 import Providers from '@/components/Providers';
 
@@ -7,6 +7,13 @@ const inter = Inter({
   subsets: ['latin'],
   display: 'swap',
   variable: '--font-inter',
+});
+
+const notoSansEthiopic = Noto_Sans_Ethiopic({
+  subsets: ['ethiopic'],
+  weight: ['300', '400', '500', '600', '700', '800'],
+  display: 'swap',
+  variable: '--font-amharic',
 });
 
 export const metadata: Metadata = {
@@ -102,7 +109,7 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="en" className={`${inter.variable} font-sans scroll-smooth`}>
+    <html lang="en" className={`${inter.variable} ${notoSansEthiopic.variable} font-sans scroll-smooth`}>
       <head>
         <script
           type="application/ld+json"

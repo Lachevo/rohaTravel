@@ -215,12 +215,32 @@ export interface Translations {
     filterAfar: string;
     filterIndia: string;
     filterAdventure: string;
+    items: {
+      i1Title: string; i1Loc: string; i1Desc: string;
+      i2Title: string; i2Loc: string; i2Desc: string;
+      i3Title: string; i3Loc: string; i3Desc: string;
+      i4Title: string; i4Loc: string; i4Desc: string;
+      i5Title: string; i5Loc: string; i5Desc: string;
+      i6Title: string; i6Loc: string; i6Desc: string;
+      i7Title: string; i7Loc: string; i7Desc: string;
+      i8Title: string; i8Loc: string; i8Desc: string;
+      i9Title: string; i9Loc: string; i9Desc: string;
+    };
   };
   // Testimonials
   testimonials: {
     badge: string;
     title: string;
     description: string;
+    reviews: Array<{
+      id: number;
+      name: string;
+      role: string;
+      trip: string;
+      text: string;
+      stars: number;
+      date: string;
+    }>;
   };
   // Why Choose Us — feature cards
   whyChooseUs: {
@@ -238,10 +258,21 @@ export interface Translations {
   // Footer
   footer: {
     desc: string;
+    license: string;
     quickLinks: string;
     servicesTitle: string;
+    specializations: string;
+    contactDirect: string;
+    spec1: string;
+    spec2: string;
+    spec3: string;
+    spec4: string;
+    spec5: string;
     contactInfo: string;
     rights: string;
+    privacy: string;
+    terms: string;
+    cookies: string;
   };
   // Common / Package Page
   packagePage: {
@@ -319,11 +350,60 @@ export const dictionary: Record<Language, Translations> = {
       filterAfar: 'Afar',
       filterIndia: 'India',
       filterAdventure: 'Adventure',
+      items: {
+        i1Title: 'Positano Coastal Beauty', i1Loc: 'Amalfi Coast, Italy', i1Desc: 'Cliffside colorful villas cascading down to Mediterranean turquoise waters.',
+        i2Title: 'Lalibela Rock Sanctuary', i2Loc: 'Lalibela, Ethiopia', i2Desc: 'The iconic cross-shaped Church of St. George carved into volcanic rock.',
+        i3Title: 'Jerusalem Golden Roofs', i3Loc: 'Old City, Jerusalem', i3Desc: 'Ancient sacred skyline of Holy Sepulchre and Mount of Olives.',
+        i4Title: 'Simien Highland Escarpments', i4Loc: 'Simien Mountains, Ethiopia', i4Desc: 'Majestic African highland peaks and endangered gelada wildlife.',
+        i5Title: 'World-Class India Healthcare', i5Loc: 'Agra / Delhi, India', i5Desc: 'JCI-accredited super specialty medical complexes surrounded by greenery.',
+        i6Title: 'Paragliding Mountain Flight', i6Loc: 'Rift Valley Escarpment', i6Desc: 'Tandem aerial flights soaring over dramatic green valleys.',
+        i7Title: 'Eiffel Tower Romance', i7Loc: 'Paris, France', i7Desc: 'Blue hour over Seine river with shimmering Paris skyline.',
+        i8Title: 'Axum Stelae Obelisks', i8Loc: 'Axum Ancient Kingdom', i8Desc: 'Towering ancient stone monuments of the Axumite Empire.',
+        i9Title: 'Danakil Salt Depression', i9Loc: 'Afar Region, Ethiopia', i9Desc: 'Vivid yellow sulfur springs and alien geothermal landscapes.',
+      },
     },
     testimonials: {
       badge: 'Verified Traveler Stories',
       title: 'Stories From Our Valued Journeys',
       description: 'Read authentic experiences shared by travelers who trusted Roha Travel with their international holidays, pilgrimages, and medical trips.',
+      reviews: [
+        {
+          id: 1,
+          name: 'Dr. Samuel Tadesse',
+          role: 'Cardiac Surgery Patient Traveler',
+          trip: 'Medical Tourism to India',
+          text: 'Roha Travel took complete care of my father’s complex valve replacement journey to Apollo Delhi. From visa approvals within 48 hours to airport pick-ups and hospital liaison, they turned a stressful situation into a smooth healing experience.',
+          stars: 5,
+          date: 'June 2026'
+        },
+        {
+          id: 2,
+          name: 'Bethlehem Alemu',
+          role: 'Family Vacationer',
+          trip: 'European Tour (Italy & France)',
+          text: 'Our 10-day vacation to Rome, Florence, and Paris was meticulously organized! The hotels were exquisite, transfers were seamless, and we never had to worry about a single detail. Roha Travel is truly top class.',
+          stars: 5,
+          date: 'May 2026'
+        },
+        {
+          id: 3,
+          name: 'Deacon Yared Bekele',
+          role: 'Pilgrimage Group Leader',
+          trip: 'Jerusalem Holy Land Pilgrimage',
+          text: 'Leading our parish group of 24 pilgrims to Jerusalem with Roha Travel was a divine blessing. The spiritual guides were knowledgeable, the hotels near the Old City were ideal, and the visa process was effortless.',
+          stars: 5,
+          date: 'April 2026'
+        },
+        {
+          id: 4,
+          name: 'Eleni Kassa',
+          role: 'Eco Adventure Enthusiast',
+          trip: 'Simien Mountains & Lalibela Expedition',
+          text: 'As an Ethiopian diaspora returning after 12 years, showing my children Lalibela and Simien Mountains through Roha Travel was unforgettable. Their local expertise and luxury vehicles made all the difference.',
+          stars: 5,
+          date: 'March 2026'
+        }
+      ]
     },
     services: {
       badge: 'Bespoke Travel Solutions',
@@ -497,10 +577,21 @@ export const dictionary: Record<Language, Translations> = {
     },
     footer: {
       desc: 'Roha Travel is Ethiopia\'s premier bespoke travel agency specializing in international holidays, holy land pilgrimages, Ethiopian cultural heritage tours, India medical tourism, and adventure sports.',
+      license: 'Licensed Ethiopian Civil Aviation & Tourism Partner',
       quickLinks: 'Quick Navigation',
       servicesTitle: 'Our Travel Services',
+      specializations: 'Our Specializations',
+      contactDirect: 'Contact Direct',
+      spec1: 'European Luxury Getaways',
+      spec2: 'Jerusalem Holy Land Tours',
+      spec3: 'Lalibela & Simien Treks',
+      spec4: 'India Medical Travel Desk',
+      spec5: 'Paramotoring & Paragliding',
       contactInfo: 'Contact Information',
-      rights: 'All rights reserved.',
+      rights: 'All rights reserved. Designed with luxury precision.',
+      privacy: 'Privacy Policy',
+      terms: 'Terms of Service',
+      cookies: 'Cookie Policy',
     },
     packagePage: {
       backToServices: 'Back to Services',
@@ -575,11 +666,60 @@ export const dictionary: Record<Language, Translations> = {
       filterAfar: 'አፋር',
       filterIndia: 'ህንድ',
       filterAdventure: 'ጀብዱ',
+      items: {
+        i1Title: 'የፖሲታኖ የባህር ዳርቻ ውበት', i1Loc: 'አማልፊ ኮስት፣ ጣሊያን', i1Desc: 'በሜዲትራኒያን የባህር ዳርቻ ላይ የተገነቡ ውብ ህንፃዎችና መዝናኛዎች።',
+        i2Title: 'የላሊበላ ውቅር አብያተ ክርስቲያናት', i2Loc: 'ላሊበላ፣ ኢትዮጵያ', i2Desc: 'ከአንድ ድንጋይ የተቀረጸው ድንቅ የቅዱስ ጊዮርጊስ ቤተ ክርስቲያን።',
+        i3Title: 'የኢየሩሳሌም ወርቃማ ማማዎች', i3Loc: 'ብሉይ ከተማ፣ ኢየሩሳሌም', i3Desc: 'የቅዱስ መቃብር እና የደብረ ዘይት ተራራ ታሪካዊ ቅዱስ ስፍራዎች።',
+        i4Title: 'የስሜን ተራሮች አስደናቂ እይታ', i4Loc: 'ስሜን ተራሮች፣ ኢትዮጵያ', i4Desc: 'የአፍሪካ ጣሪያ የሆኑት ተራሮች እና የጭላዳ ባቡን የዱር እንስሳት።',
+        i5Title: 'የህንድ ዘመናዊ የሕክምና ማዕከላት', i5Loc: 'ኒው ዴሊ፣ ህንድ', i5Desc: 'በአለም አቀፍ ደረጃ የተረጋገጡ ዘመናዊ ሆስፒታሎች እና ልዩ ህክምና።',
+        i6Title: 'የአየር ላይ ፓራግላይዲንግ በረራ', i6Loc: 'ስምጥ ሸለቆ፣ ኢትዮጵያ', i6Desc: 'በስምጥ ሸለቆ አረንጓዴ ተፈጥሮ ላይ የሚደረግ አስደሳች የበረራ ጀብዱ።',
+        i7Title: 'የኤፌል ታወር የፓሪስ ውበት', i7Loc: 'ፓሪስ፣ ፈረንሳይ', i7Desc: 'በሴን ወንዝ ዳርቻ የሚገኘው ታዋቂው የፓሪስ የኤፌል ታወር እይታ።',
+        i8Title: 'የአክሱም ሐውልቶች', i8Loc: 'አክሱም፣ ኢትዮጵያ', i8Desc: 'የጥንታዊው የአክሱም ሥልጣኔ ድንቅ የድንጋይ ሐውልቶች።',
+        i9Title: 'የዳናኪል ጨው በረሃ', i9Loc: 'አፋር ክልል፣ ኢትዮጵያ', i9Desc: 'የዳልኦል ድንቅ ቢጫ የሰልፈር ፍልውሃዎች እና የተፈጥሮ ድንቅ እይታዎች።',
+      },
     },
     testimonials: {
       badge: 'የተረጋገጡ የተጓዦች ታሪኮች',
       title: 'ከተጓዦቻችን የሰማናቸው ታሪኮች',
       description: 'ሮሃ ትራቭልን ላመኑ ተጓዦች ትክክለኛ ልምዶቻቸውን ያንብቡ።',
+      reviews: [
+        {
+          id: 1,
+          name: 'ዶክተር ሳሙኤል ታደሰ',
+          role: 'የልብ ቀዶ ጥገና ታካሚ ተጓዥ',
+          trip: 'የህንድ ህክምና ቱሪዝም',
+          text: 'ሮሃ ትራቭል የአባቴን የልብ ቫልቭ ቅያሬ ጉዞ ወደ አፖሎ ዴሊ ሙሉ በሙሉ ተንከባክቧል። በ48 ሰዓታት ውስጥ ከቪዛ ጀምሮ እስከ አየር መንገድ መቀበል እና ሆስፒታል ግንኙነት ድረስ ውጥረቱን ወደ ለስላሳ ፈውስ ቀይረውታል።',
+          stars: 5,
+          date: 'ሰኔ 2026'
+        },
+        {
+          id: 2,
+          name: 'ቤተልሔም አለሙ',
+          role: 'የቤተሰብ እረፍት ተጓዥ',
+          trip: 'የአውሮፓ ጉዞ (ጣሊያን እና ፈረንሳይ)',
+          text: 'ወደ ሮም፣ ፍሎረንስ እና ፓሪስ ያደረግነው የ10 ቀን እረፍት በጥራት የተደራጀ ነበር! ሆቴሎቹ ድንቅ ነበሩ፣ ትራንስፖርቱ የተስተካከለ ነበር፣ በአንድም ዝርዝር አልተጨነቅንም። ሮሃ ትራቭል በእውነት ከፍተኛ ደረጃ ነው።',
+          stars: 5,
+          date: 'ግንቦት 2026'
+        },
+        {
+          id: 3,
+          name: 'ዲያቆን ያሬድ በቀለ',
+          role: 'የንግደት ቡድን መሪ',
+          trip: 'የኢየሩሳሌም ቅዱስ ስፍራ ንግደት',
+          text: 'የ24 ምእመናን ቡድናችንን ወደ ኢየሩሳሌም ከሮሃ ትራቭል ጋር መምራት ታላቅ በረከት ነበር። መንፈሳዊ አስጎብኚዎቹ እውቀት ያላቸው ነበሩ፣ ሆቴሎቹ ለብሉይ ከተማ ቅርብ ነበሩ፣ የቪዛ ሂደቱም በጣም ቀላል ነበር።',
+          stars: 5,
+          date: 'ሚያዝያ 2026'
+        },
+        {
+          id: 4,
+          name: 'እሌኒ ካሳ',
+          role: 'የተፈጥሮ ጀብዱ ወዳጅ',
+          trip: 'የስሜን ተራሮች እና ላሊበላ ጉዞ',
+          text: 'ከ12 ዓመታት በኋላ የተመለስኩ ዳያስፖራ እንደመሆኔ መጠን፣ ለልጆቼ ላሊበላንና የስሜን ተራሮችን በሮሃ ትራቭል ማሳየት የማይረሳ ነበር። የአካባቢ እውቀታቸውና ዘመናዊ መኪኖቻቸው ልዩ ልዩነት ፈጥረዋል።',
+          stars: 5,
+          date: 'መጋቢት 2026'
+        }
+      ]
     },
     services: {
       badge: 'ልዩ የጉዞ አማራጮች',
@@ -752,10 +892,21 @@ export const dictionary: Record<Language, Translations> = {
     },
     footer: {
       desc: 'ሮሃ ትራቭል በዓለም አቀፍ እረፍቶች፣ በቅዱስ ስፍራዎች ንግደት፣ በኢትዮጵያ ባህላዊ ቅርሶች፣ በህንድ ህክምና ቱሪዝም እና በጀብዱ ስፖርቶች የተካነ የኢትዮጵያ ቀዳሚ የጉዞ ኤጀንሲ ነው።',
+      license: 'የኢትዮጵያ ሲቪል አቪዬሽን እና ቱሪዝም ሕጋዊ አጋር',
       quickLinks: 'ፈጣን ማውጫ',
       servicesTitle: 'የጉዞ አገልግሎቶቻችን',
+      specializations: 'ልዩ አገልግሎቶቻችን',
+      contactDirect: 'ቀጥታ ያግኙን',
+      spec1: 'የአውሮፓ የቅንጦት ጉዞዎች',
+      spec2: 'የኢየሩሳሌም ቅዱስ ስፍራ ንግደት',
+      spec3: 'የላሊበላ እና ስሜን ተሬክ',
+      spec4: 'የህንድ ህክምና ቱሪዝም',
+      spec5: 'ፓራሞተሪንግ እና ፓራግላይዲንግ',
       contactInfo: 'የመገናኛ መረጃ',
       rights: 'መብቱ በህግ የተጠበቀ ነው።',
+      privacy: 'የግል ፖሊሲ',
+      terms: 'የአገልግሎት ውሎች',
+      cookies: 'የኩኪ ፖሊሲ',
     },
     packagePage: {
       backToServices: 'ወደ አገልግሎቶች ተመለስ',

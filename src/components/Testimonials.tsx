@@ -7,44 +7,7 @@ import { useLanguage } from '@/context/LanguageContext';
 export default function Testimonials() {
   const { t } = useLanguage();
 
-  const reviews = [
-    {
-      id: 1,
-      name: 'Dr. Samuel Tadesse',
-      role: 'Cardiac Surgery Patient Traveler',
-      trip: 'Medical Tourism to India',
-      text: "Roha Travel took complete care of my father\u2019s complex valve replacement journey to Apollo Delhi. From visa approvals within 48 hours to airport pick-ups and hospital liaison, they turned a stressful situation into a smooth healing experience.",
-      stars: 5,
-      date: 'June 2026'
-    },
-    {
-      id: 2,
-      name: 'Bethlehem Alemu',
-      role: 'Family Vacationer',
-      trip: 'European Tour (Italy & France)',
-      text: 'Our 10-day vacation to Rome, Florence, and Paris was meticulously organized! The hotels were exquisite, transfers were seamless, and we never had to worry about a single detail. Roha Travel is truly top class.',
-      stars: 5,
-      date: 'May 2026'
-    },
-    {
-      id: 3,
-      name: 'Deacon Yared Bekele',
-      role: 'Pilgrimage Group Leader',
-      trip: 'Jerusalem Holy Land Pilgrimage',
-      text: 'Leading our parish group of 24 pilgrims to Jerusalem with Roha Travel was a divine blessing. The spiritual guides were knowledgeable, the hotels near the Old City were ideal, and the visa process was effortless.',
-      stars: 5,
-      date: 'April 2026'
-    },
-    {
-      id: 4,
-      name: 'Eleni Kassa',
-      role: 'Eco Adventure Enthusiast',
-      trip: 'Simien Mountains & Lalibela Expedition',
-      text: 'As an Ethiopian diaspora returning after 12 years, showing my children Lalibela and Simien Mountains through Roha Travel was unforgettable. Their local expertise and luxury vehicles made all the difference.',
-      stars: 5,
-      date: 'March 2026'
-    }
-  ];
+  const reviews = t.testimonials.reviews;
 
   const [currentIndex, setCurrentIndex] = useState(0);
 
