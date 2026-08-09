@@ -44,6 +44,91 @@ export interface Translations {
     };
     viewPackage: string;
     inquireBtn: string;
+    // International Tours
+    intl: {
+      heading: string;
+      subheading: string;
+      italy: {
+        badge: string;
+        title: string;
+        description: string;
+        f1: string; f2: string; f3: string;
+        btn: string;
+      };
+      france: {
+        badge: string;
+        title: string;
+        description: string;
+        f1: string; f2: string; f3: string;
+        btn: string;
+      };
+      germany: {
+        badge: string;
+        title: string;
+        description: string;
+        f1: string; f2: string; f3: string;
+        btn: string;
+      };
+    };
+    // Pilgrimage
+    pilg: {
+      badgeLabel: string;
+      heading: string;
+      description: string;
+      site1Title: string; site1Desc: string;
+      site2Title: string; site2Desc: string;
+      btn: string;
+      imgBadge: string;
+      imgDesc: string;
+    };
+    // Ethiopian Heritage
+    eth: {
+      heading: string;
+      subheading: string;
+      lalibelaBadge: string;
+      lalibelaTitle: string;
+      lalibelaDesc: string;
+      lalibelaBtn: string;
+      simienBadge: string;
+      simienTitle: string;
+      simienDesc: string;
+      simienBtn: string;
+      axumTitle: string;
+      axumDesc: string;
+      axumBtn: string;
+      gondarTitle: string;
+      gondarDesc: string;
+      gondarBtn: string;
+      afarTitle: string;
+      afarDesc: string;
+      afarBtn: string;
+    };
+    // Medical Tourism
+    med: {
+      badgeLabel: string;
+      heading: string;
+      description: string;
+      f1Title: string; f1Desc: string;
+      f2Title: string; f2Desc: string;
+      f3Title: string; f3Desc: string;
+      f4Title: string; f4Desc: string;
+      btn: string;
+      partnerBadge: string;
+      partnerDesc: string;
+    };
+    // Adventure
+    adv: {
+      badgeLabel: string;
+      heading: string;
+      description: string;
+      imageBadge: string;
+      imageTitle: string;
+      card1Title: string;
+      card1Desc: string;
+      card2Title: string;
+      card2Desc: string;
+      btn: string;
+    };
   };
   // Modal & Forms
   plannerModal: {
@@ -255,6 +340,98 @@ export const dictionary: Record<Language, Translations> = {
       },
       viewPackage: 'View Package',
       inquireBtn: 'Inquire Package',
+      intl: {
+        heading: 'International Tours',
+        subheading: 'Curated European getaways with full luxury concierge support',
+        italy: {
+          badge: 'Featured Destination',
+          title: 'Italy & The Amalfi Riviera',
+          description: "Experience Rome's ancient majesty, Florence's Renaissance art, and romantic coastal retreats along Positano and Capri.",
+          f1: 'Guided Vatican & Colosseum access',
+          f2: 'Private wine tasting in Tuscany',
+          f3: '5-Star Boutique accommodation',
+          btn: 'View Italy Package',
+        },
+        france: {
+          badge: 'Classical Luxury',
+          title: 'Paris & French Riviera',
+          description: 'Walk the Champs-Élysées, admire Versailles palace, and soak in the sun at Nice and Cannes with VIP handling.',
+          f1: 'Seine River luxury dinner cruise',
+          f2: 'Express Schengen Visa assistance',
+          f3: 'Personal shopping guide',
+          btn: 'View France Package',
+        },
+        germany: {
+          badge: 'Historic Castles',
+          title: 'Germany & Bavarian Alps',
+          description: 'Discover Munich, Neuschwanstein Castle, Berlin history, and scenic Alpine roads with tailored itineraries.',
+          f1: 'Neuschwanstein fairytale tour',
+          f2: 'Luxury train & chauffeur transfers',
+          f3: 'Full multi-city itinerary',
+          btn: 'View Germany Package',
+        },
+      },
+      pilg: {
+        badgeLabel: 'Sacred Spiritual Journeys',
+        heading: 'Regional Pilgrimage Tours: Holy Land Jerusalem',
+        description: 'Embark on a profound spiritual pilgrimage to the Holy Land of Jerusalem. Roha Travel coordinates every detail—from religious scholar guides and spiritual ceremonies to comfortable hotels and visa processing—allowing you to focus entirely on your faith and reflection.',
+        site1Title: 'Old City & Golgotha',
+        site1Desc: 'Church of Holy Sepulchre, Via Dolorosa & Mount of Olives',
+        site2Title: 'Bethlehem & Jordan River',
+        site2Desc: 'Church of Nativity & Holy Baptism site experiences',
+        btn: 'View Jerusalem Package',
+        imgBadge: 'Group & Private Pilgrimages',
+        imgDesc: 'Full spiritual support with experienced Amharic & English guides.',
+      },
+      eth: {
+        heading: 'Ethiopian Heritage & Eco Tourism',
+        subheading: "Immerse yourself in Ethiopia's 3,000-year history and untamed landscapes",
+        lalibelaBadge: 'UNESCO World Heritage',
+        lalibelaTitle: 'Lalibela Rock-Hewn Churches',
+        lalibelaDesc: 'Explore the 11 monolithic medieval churches carved out of solid volcanic rock—the 8th wonder of the ancient world.',
+        lalibelaBtn: 'View Lalibela Package',
+        simienBadge: 'Highland Wildlife Trek',
+        simienTitle: 'Simien Mountains Park',
+        simienDesc: 'Trek alongside rare Gelada baboons, Ethiopian wolves, and dramatic 1,500m mountain escarpments.',
+        simienBtn: 'View Simien Package',
+        axumTitle: 'Axum Stelae Kingdom',
+        axumDesc: 'Discover ancient obelisks, royal tombs, and the legendary resting sanctuary of the Ark of the Covenant.',
+        axumBtn: 'Explore Lalibela',
+        gondarTitle: 'Gondar Royal Enclosure',
+        gondarDesc: 'Walk through Fasil Ghebbi, the Camelot of Africa, featuring 17th-century castles and imperial palaces.',
+        gondarBtn: 'Explore Gondar',
+        afarTitle: 'Afar & Danakil Depression',
+        afarDesc: "Experience Earth's lowest volcanic salt desert, Erta Ale active lava lake, and neon hydrothermal springs.",
+        afarBtn: 'Explore Afar',
+      },
+      med: {
+        badgeLabel: 'Global Healthcare Travel',
+        heading: 'Medical Tourism in India',
+        description: 'Roha Travel provides compassionate, seamless medical travel coordination to premier JCI-accredited super-specialty hospitals in India (New Delhi, Mumbai, Bangalore). We handle everything so patients and families can focus entirely on recovery.',
+        f1Title: 'Hospital Coordination',
+        f1Desc: 'Direct doctor consultations and appointment priority with top surgeons.',
+        f2Title: 'Medical Visa Assistance',
+        f2Desc: 'Fast-track medical visa invitation letters and processing.',
+        f3Title: 'Travel & Accommodation',
+        f3Desc: 'Flights, airport ambulance pick-ups, and patient-friendly hotels.',
+        f4Title: 'End-to-End Concierge',
+        f4Desc: 'Dedicated Amharic translator and 24/7 personal coordinator on site.',
+        btn: 'View Medical Tourism Package',
+        partnerBadge: 'Trusted Medical Partner Network',
+        partnerDesc: 'Partnered with Apollo Hospitals, Fortis Healthcare, Max Healthcare & Manipal.',
+      },
+      adv: {
+        badgeLabel: 'Extreme & Aerial Sports',
+        heading: 'Adventure Tourism: Paramotoring & Paragliding',
+        description: "Soar high above breathtaking Ethiopian rift valleys and mountain ranges with certified international flight instructors. Experience the adrenaline of tandem paramotoring and thermal paragliding with top-grade safety equipment.",
+        imageBadge: 'High-Aerial Thrill',
+        imageTitle: 'Sky High Freedom',
+        card1Title: 'Tandem Paragliding',
+        card1Desc: 'Silent glide over lush mountain peaks with seasoned pilots.',
+        card2Title: 'Paramotoring Flights',
+        card2Desc: 'Powered flight exploration over lakes and scenic valleys.',
+        btn: 'View Adventure Package',
+      },
     },
     plannerModal: {
       badge: 'Interactive Builder',
@@ -419,6 +596,98 @@ export const dictionary: Record<Language, Translations> = {
       },
       viewPackage: 'ፓኬጁን ይመልከቱ',
       inquireBtn: 'ስለ ፓኬጁ ይጠይቁ',
+      intl: {
+        heading: 'ዓለም አቀፍ ጉዞዎች',
+        subheading: 'ሙሉ ቅንጦት ኮንሲዬርዝ ድጋፍ ያለው የተዋቀረ የአውሮፓ ጉዞ',
+        italy: {
+          badge: 'ዋና መድረሻ',
+          title: 'ጣሊያን እና አማልፊ ሪቪዬራ',
+          description: 'የሮምን ጥንታዊ ግርማ፣ የፍሎሬንስ ህዳሴ ጥበብ፣ እና በፖዚታኖ እና ካፕሪ የሚደረጉ ፍቅራዊ ጉዞዎችን ይለምዱ።',
+          f1: 'ቫቲካን እና ኮሎሲዬም ጭምር ጉብኝት',
+          f2: 'በቱስካኒ የወይን ቅምሻ',
+          f3: '5-ኮከብ ቡቲክ 숙소',
+          btn: 'የጣሊያን ፓኬጅ ይመልከቱ',
+        },
+        france: {
+          badge: 'ክላሲካል ቅንጦት',
+          title: 'ፓሪስ እና ፈረንሳይ ሪቪዬራ',
+          description: 'ቻምፕ ኤሊዜን ይጓዙ፣ ቬርሳይን ቤተ መንግሥት ያሳዩ፣ ናይስ እና ካን ፀሐይ ይቅሙ።',
+          f1: 'ሴን ወንዝ ቅንጦት እራት ክሩዝ',
+          f2: 'ሼንጀን ቪዛ ፈጣን ድጋፍ',
+          f3: 'የግል ግዢ መምሪያ',
+          btn: 'የፈረንሳይ ፓኬጅ ይመልከቱ',
+        },
+        germany: {
+          badge: 'ታሪካዊ ቤተ መንግሥቶች',
+          title: 'ጀርመን እና ባቫሪያ ተራሮች',
+          description: 'ሙኒክ፣ ኖይሽቫንስቴይን ቤተ መንግሥት፣ የበርሊን ታሪክ እና ውብ አልፓይን መንገዶችን ያስሱ።',
+          f1: 'ኖይሽቫንስቴይን ጉብኝት',
+          f2: 'ቅንጦት ባቡር እና ሾፌር ሽግግር',
+          f3: 'ሙሉ ብዙ-ከተማ ፕሮግራም',
+          btn: 'የጀርመን ፓኬጅ ይመልከቱ',
+        },
+      },
+      pilg: {
+        badgeLabel: 'ቅዱስ የመንፈሳዊ ጉዞዎች',
+        heading: 'ክልላዊ ንግደት ጉዞዎች: ቅዱስ ምድር ኢየሩሳሌም',
+        description: 'ወደ ቅዱስ ምድር ኢየሩሳሌም ጥልቅ የሆነ የመንፈሳዊ ንግደት ጉዞ ይጀምሩ። ሮሃ ትራቭል ሁሉንም ዝርዝሮች ያስተናግዳል—ከሃይማኖታዊ ሊቃውንት መምሪያዎች እና ቅዱስ ሥርዓቶች እስከ ምቹ ሆቴሎችና ቪዛ ሂደት—ሙሉ ትኩረትዎን በእምነት እና ስሜትዎ ላይ እንዲያደርጉ።',
+        site1Title: 'ብሉይ ከተማ እና ጎልጎታ',
+        site1Desc: 'ቅዱስ መቃብር ቤተ ክርስቲያን፣ ቪያ ዶሎሮሳ እና የወይራ ተራራ',
+        site2Title: 'ቤተ ልሔም እና ዮርዳኖስ ወንዝ',
+        site2Desc: 'የልደት ቤተ ክርስቲያን እና ቅዱስ ጥምቀት ቦታ ልምዶች',
+        btn: 'የኢየሩሳሌም ፓኬጅ ይመልከቱ',
+        imgBadge: 'ቡድን እና ግል ንግደቶች',
+        imgDesc: 'ሙሉ የመንፈሳዊ ድጋፍ ካለው ልምድ ያላቸው አማርኛ እና እንግሊዝኛ መምሪያዎች ጋር።',
+      },
+      eth: {
+        heading: 'የኢትዮጵያ ቅርሶች እና ኢኮ ቱሪዝም',
+        subheading: 'ለ3,000 ዓመታት ታሪካዊ ቅርሶች እና ሰፊ ተፈጥሮ ወሰን ውስጥ ይዝፈቁ',
+        lalibelaBadge: 'የዩኔስኮ ቅርስ',
+        lalibelaTitle: 'ላሊበላ ዓለቱ የተፈለፈሉ አብያተ ክርስቲያናት',
+        lalibelaDesc: 'ከጠጠር ቋጥኝ ዓለት ተፈልፍለው የተሠሩ 11 ጥንታዊ አብያተ ክርስቲያናትን ያስሱ— የጥንቱ ዓለም 8ኛ ድንቅ ቦታ።',
+        lalibelaBtn: 'የላሊበላ ፓኬጅ ይመልከቱ',
+        simienBadge: 'ከፍተኛ ቦታ የዱር እንስሳ ጉዞ',
+        simienTitle: 'ሲሜን ተራሮች ፓርክ',
+        simienDesc: 'ከብርቅዬ ጀላዳ ዝንጀሮዎች፣ የኢትዮጵያ ተኩላዎች እና 1,500 ሜ. ዊ/ቁ ቁርጥ ጋር ጎን ለጎን ይሂዱ።',
+        simienBtn: 'የሲሜን ፓኬጅ ይመልከቱ',
+        axumTitle: 'አክሱም ሐውልት መንግሥት',
+        axumDesc: 'ጥንታዊ ሐውልቶችን፣ የንጉሣዊ መቃብሮችን እና የቃሉ ታቦት መቀመጫ ቅዱስ ቦታን ያግኙ።',
+        axumBtn: 'ላሊበላን ይዳስሱ',
+        gondarTitle: 'ጎንደር ንጉሣዊ ምሽግ',
+        gondarDesc: 'ፋሲል ግቢን፣ 17ኛው ክፍለ ዘመን ቤተ መንግሥቶቹን እና ሌሎችን ያስሱ።',
+        gondarBtn: 'ጎንደርን ይዳስሱ',
+        afarTitle: 'አፋር እና ዳናኪል ረጋ',
+        afarDesc: 'የምድር ዝቅተኛ የጨው ሜዳ፣ ኤርታ አሌ ንቁ ላቫ ሐይቅ እና ዝቅ ያሉ ሙቅ ምንጮችን ያሳምሩ።',
+        afarBtn: 'አፋርን ይዳስሱ',
+      },
+      med: {
+        badgeLabel: 'ዓለም አቀፍ የጤና ቱሪዝም',
+        heading: 'በህንድ የሕክምና ቱሪዝም',
+        description: 'ሮሃ ትራቭል ወደ ህንድ ዓለም ደረጃ ሆስፒታሎች (አዲስ ዴሊ፣ ሙምባይ፣ ባንጋሎር) ሙሉ እና ቀልብ ያዥ የሕክምና ጉዞ ማስተባበርን ይሰጣል። ሕሙማን እና ቤተሰቦቻቸው ሙሉ ትኩረታቸውን ማዳን ላይ እንዲያደርጉ ሁሉንም ዝርዝር እናስተናግዳለን።',
+        f1Title: 'ሆስፒታል ማስተባበር',
+        f1Desc: 'ቀጥተኛ የዶክተር ምክክር እና ቅድሚያ ቀጠሮ ከምርጥ የቀዶ ሕክምና ሐኪሞች ጋር።',
+        f2Title: 'የሕክምና ቪዛ ድጋፍ',
+        f2Desc: 'ፈጣን የሕክምና ቪዛ ግብዣ ደብዳቤዎች እና ሂደት።',
+        f3Title: 'ጉዞ እና숙소',
+        f3Desc: 'አውሮፕላን ትኬቶች፣ የአውሮፕላን ማረፊያ አምቡላንስ እና ለሕሙማን ምቹ ሆቴሎች።',
+        f4Title: 'ሙሉ ኮንሲዬርዝ',
+        f4Desc: 'ሰዓቱ ሳይወሰን 24/7 ልዩ አማርኛ ተርጓሚ እና ፐርሰናል ኮኦርዲኔተር።',
+        btn: 'የሕክምና ቱሪዝም ፓኬጅ ይመልከቱ',
+        partnerBadge: 'የታመኑ የሕክምና አጋር አውታር',
+        partnerDesc: 'አፖሎ ሆስፒታልስ፣ ፎርቲስ ሄልዝኬር፣ ማክስ ሄልዝኬር እና ማኒፓል ጋር ሽርክና ተፈጥሯል።',
+      },
+      adv: {
+        badgeLabel: 'ከፍተኛ እና አየር ላይ ስፖርቶች',
+        heading: 'የጀብዱ ቱሪዝም: ፓራሞተሪንግ እና ፓራግላይዲንግ',
+        description: 'ከተረጋገጡ ዓለም አቀፍ የበረራ አስተምሮዎች ጋር ልዩ ያሆን የኢትዮጵያ ሸለቆዎች እና ተራሮቸ ላይ ይብሩ። ምርጥ የደህንነት መሳሪያ ያለው ታንደም ፓራሞተሪንግ እና ቴርማል ፓራግላይዲንግ ፍሆሙን ይለምዱ።',
+        imageBadge: 'ከፍተኛ አየር ውስጥ ፍጥነት',
+        imageTitle: 'ሰማይ ላይ ነፃነት',
+        card1Title: 'ታንደም ፓራግላይዲንግ',
+        card1Desc: 'ልምድ ካላቸው ፓይለቶች ጋር ምቾት ባለው ድምፃቸው ምትሃታዊ ተወርዋሪ ጉዞ።',
+        card2Title: 'ፓራሞተሪንግ ጉዞዎች',
+        card2Desc: 'ሀይቆች እና ቆንጆ ሸለቆዎች ላይ ሞተር ያለው የበረራ ቱር።',
+        btn: 'የጀብዱ ፓኬጅ ይመልከቱ',
+      },
     },
     plannerModal: {
       badge: 'የጉዞ ማዘጋጃ',

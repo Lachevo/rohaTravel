@@ -81,8 +81,8 @@ export default function ServicesSection({ onSelectService }: ServicesSectionProp
                 <Plane className="w-6 h-6" />
               </div>
               <div>
-                <h3 className="text-2xl font-bold font-heading text-[#1E3342]">International Tours</h3>
-                <p className="text-sm text-[#566C7B]">Curated European getaways with full luxury concierge support</p>
+                <h3 className="text-2xl font-bold font-heading text-[#1E3342]">{t.services.intl.heading}</h3>
+                <p className="text-sm text-[#566C7B]">{t.services.intl.subheading}</p>
               </div>
             </div>
 
@@ -101,24 +101,24 @@ export default function ServicesSection({ onSelectService }: ServicesSectionProp
                     7 - 12 Days
                   </span>
                   <div className="absolute bottom-4 left-4 text-white">
-                    <span className="text-xs uppercase tracking-widest font-semibold text-[#B5CDD1]">Featured Destination</span>
-                    <h4 className="text-xl font-bold font-heading">Italy & The Amalfi Riviera</h4>
+                    <span className="text-xs uppercase tracking-widest font-semibold text-[#B5CDD1]">{t.services.intl.italy.badge}</span>
+                    <h4 className="text-xl font-bold font-heading">{t.services.intl.italy.title}</h4>
                   </div>
                 </div>
                 <div className="p-6 space-y-4">
                   <p className="text-sm text-[#566C7B]">
-                    Experience Rome&apos;s ancient majesty, Florence&apos;s Renaissance art, and romantic coastal retreats along Positano and Capri.
+                    {t.services.intl.italy.description}
                   </p>
                   <ul className="space-y-2 text-xs font-medium text-[#2E4A5E]">
-                    <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-[#B5CDD1]" /> Guided Vatican & Colosseum access</li>
-                    <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-[#B5CDD1]" /> Private wine tasting in Tuscany</li>
-                    <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-[#B5CDD1]" /> 5-Star Boutique accommodation</li>
+                    <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-[#B5CDD1]" /> {t.services.intl.italy.f1}</li>
+                    <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-[#B5CDD1]" /> {t.services.intl.italy.f2}</li>
+                    <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-[#B5CDD1]" /> {t.services.intl.italy.f3}</li>
                   </ul>
                   <Link
                     href="/packages/italy"
                     className="w-full mt-2 btn-secondary justify-between text-xs py-3"
                   >
-                    <span>View Italy Package</span>
+                    <span>{t.services.intl.italy.btn}</span>
                     <ArrowUpRight className="w-4 h-4" />
                   </Link>
                 </div>
@@ -138,24 +138,24 @@ export default function ServicesSection({ onSelectService }: ServicesSectionProp
                     8 - 14 Days
                   </span>
                   <div className="absolute bottom-4 left-4 text-white">
-                    <span className="text-xs uppercase tracking-widest font-semibold text-[#B5CDD1]">Classical Luxury</span>
-                    <h4 className="text-xl font-bold font-heading">Paris & French Riviera</h4>
+                    <span className="text-xs uppercase tracking-widest font-semibold text-[#B5CDD1]">{t.services.intl.france.badge}</span>
+                    <h4 className="text-xl font-bold font-heading">{t.services.intl.france.title}</h4>
                   </div>
                 </div>
                 <div className="p-6 space-y-4">
                   <p className="text-sm text-[#566C7B]">
-                    Walk the Champs-Élysées, admire Versailles palace, and soak in the sun at Nice and Cannes with VIP handling.
+                    {t.services.intl.france.description}
                   </p>
                   <ul className="space-y-2 text-xs font-medium text-[#2E4A5E]">
-                    <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-[#B5CDD1]" /> Seine River luxury dinner cruise</li>
-                    <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-[#B5CDD1]" /> Express Schengen Visa assistance</li>
-                    <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-[#B5CDD1]" /> Personal shopping guide</li>
+                    <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-[#B5CDD1]" /> {t.services.intl.france.f1}</li>
+                    <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-[#B5CDD1]" /> {t.services.intl.france.f2}</li>
+                    <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-[#B5CDD1]" /> {t.services.intl.france.f3}</li>
                   </ul>
                   <Link
                     href="/packages/france"
                     className="w-full mt-2 btn-secondary justify-between text-xs py-3"
                   >
-                    <span>View France Package</span>
+                    <span>{t.services.intl.france.btn}</span>
                     <ArrowUpRight className="w-4 h-4" />
                   </Link>
                 </div>
@@ -175,24 +175,24 @@ export default function ServicesSection({ onSelectService }: ServicesSectionProp
                     10 - 15 Days
                   </span>
                   <div className="absolute bottom-4 left-4 text-white">
-                    <span className="text-xs uppercase tracking-widest font-semibold text-[#B5CDD1]">Historic Castles</span>
-                    <h4 className="text-xl font-bold font-heading">Germany & Bavarian Alps</h4>
+                    <span className="text-xs uppercase tracking-widest font-semibold text-[#B5CDD1]">{t.services.intl.germany.badge}</span>
+                    <h4 className="text-xl font-bold font-heading">{t.services.intl.germany.title}</h4>
                   </div>
                 </div>
                 <div className="p-6 space-y-4">
                   <p className="text-sm text-[#566C7B]">
-                    Discover Munich, Neuschwanstein Castle, Berlin history, and scenic Alpine roads with tailored itineraries.
+                    {t.services.intl.germany.description}
                   </p>
                   <ul className="space-y-2 text-xs font-medium text-[#2E4A5E]">
-                    <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-[#B5CDD1]" /> Neuschwanstein fairytale tour</li>
-                    <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-[#B5CDD1]" /> Luxury train & chauffeur transfers</li>
-                    <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-[#B5CDD1]" /> Full multi-city itinerary</li>
+                    <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-[#B5CDD1]" /> {t.services.intl.germany.f1}</li>
+                    <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-[#B5CDD1]" /> {t.services.intl.germany.f2}</li>
+                    <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-[#B5CDD1]" /> {t.services.intl.germany.f3}</li>
                   </ul>
                   <Link
                     href="/packages/germany"
                     className="w-full mt-2 btn-secondary justify-between text-xs py-3"
                   >
-                    <span>View Germany Package</span>
+                    <span>{t.services.intl.germany.btn}</span>
                     <ArrowUpRight className="w-4 h-4" />
                   </Link>
                 </div>
@@ -210,27 +210,27 @@ export default function ServicesSection({ onSelectService }: ServicesSectionProp
               <div className="space-y-6">
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#B5CDD1]/20 border border-[#B5CDD1]/40 text-[#B5CDD1] text-xs font-bold uppercase tracking-wider">
                   <Church className="w-4 h-4" />
-                  <span>Sacred Spiritual Journeys</span>
+                  <span>{t.services.pilg.badgeLabel}</span>
                 </div>
                 <h3 className="text-3xl md:text-5xl font-bold font-heading leading-tight">
-                  Regional Pilgrimage Tours: Holy Land Jerusalem
+                  {t.services.pilg.heading}
                 </h3>
                 <p className="text-white/80 text-base leading-relaxed">
-                  Embark on a profound spiritual pilgrimage to the Holy Land of Jerusalem. Roha Travel coordinates every detail—from religious scholar guides and spiritual ceremonies to comfortable hotels and visa processing—allowing you to focus entirely on your faith and reflection.
+                  {t.services.pilg.description}
                 </p>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
                   <div className="p-4 rounded-xl bg-white/10 backdrop-blur-sm border border-white/15">
                     <h4 className="font-bold text-white mb-1 text-sm flex items-center gap-2">
-                      <CheckCircle2 className="w-4 h-4 text-[#B5CDD1]" /> Old City & Golgotha
+                      <CheckCircle2 className="w-4 h-4 text-[#B5CDD1]" /> {t.services.pilg.site1Title}
                     </h4>
-                    <p className="text-xs text-white/70">Church of Holy Sepulchre, Via Dolorosa & Mount of Olives</p>
+                    <p className="text-xs text-white/70">{t.services.pilg.site1Desc}</p>
                   </div>
                   <div className="p-4 rounded-xl bg-white/10 backdrop-blur-sm border border-white/15">
                     <h4 className="font-bold text-white mb-1 text-sm flex items-center gap-2">
-                      <CheckCircle2 className="w-4 h-4 text-[#B5CDD1]" /> Bethlehem & Jordan River
+                      <CheckCircle2 className="w-4 h-4 text-[#B5CDD1]" /> {t.services.pilg.site2Title}
                     </h4>
-                    <p className="text-xs text-white/70">Church of Nativity & Holy Baptism site experiences</p>
+                    <p className="text-xs text-white/70">{t.services.pilg.site2Desc}</p>
                   </div>
                 </div>
 
@@ -239,7 +239,7 @@ export default function ServicesSection({ onSelectService }: ServicesSectionProp
                     href="/packages/jerusalem"
                     className="btn-mint py-4 px-8 text-sm font-bold shadow-lg"
                   >
-                    <span>View Jerusalem Package</span>
+                    <span>{t.services.pilg.btn}</span>
                     <ArrowUpRight className="w-4 h-4" />
                   </Link>
                 </div>
@@ -254,8 +254,8 @@ export default function ServicesSection({ onSelectService }: ServicesSectionProp
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#13222E]/80 via-transparent to-transparent"></div>
                 <div className="absolute bottom-6 left-6 right-6 p-4 rounded-xl bg-white/10 backdrop-blur-md border border-white/20">
-                  <p className="text-xs font-semibold text-[#B5CDD1] uppercase tracking-wider">Group & Private Pilgrimages</p>
-                  <p className="text-sm font-medium text-white">Full spiritual support with experienced Amharic & English guides.</p>
+                  <p className="text-xs font-semibold text-[#B5CDD1] uppercase tracking-wider">{t.services.pilg.imgBadge}</p>
+                  <p className="text-sm font-medium text-white">{t.services.pilg.imgDesc}</p>
                 </div>
               </div>
             </div>
@@ -270,8 +270,8 @@ export default function ServicesSection({ onSelectService }: ServicesSectionProp
                 <Landmark className="w-6 h-6" />
               </div>
               <div>
-                <h3 className="text-2xl font-bold font-heading text-[#1E3342]">Ethiopian Heritage & Eco Tourism</h3>
-                <p className="text-sm text-[#566C7B]">Immerse yourself in Ethiopia&apos;s 3,000-year history and untamed landscapes</p>
+                <h3 className="text-2xl font-bold font-heading text-[#1E3342]">{t.services.eth.heading}</h3>
+                <p className="text-sm text-[#566C7B]">{t.services.eth.subheading}</p>
               </div>
             </div>
 
@@ -289,17 +289,17 @@ export default function ServicesSection({ onSelectService }: ServicesSectionProp
                 <div className="absolute inset-0 bg-gradient-to-t from-[#13222E]/90 via-[#13222E]/30 to-transparent"></div>
                 <div className="absolute bottom-8 left-8 right-8 text-white space-y-2">
                   <span className="inline-block px-3 py-1 rounded-full bg-[#B5CDD1] text-[#13222E] text-xs font-bold">
-                    UNESCO World Heritage
+                    {t.services.eth.lalibelaBadge}
                   </span>
-                  <h4 className="text-3xl font-bold font-heading">Lalibela Rock-Hewn Churches</h4>
+                  <h4 className="text-3xl font-bold font-heading">{t.services.eth.lalibelaTitle}</h4>
                   <p className="text-sm text-white/80 max-w-xl font-light">
-                    Explore the 11 monolithic medieval churches carved out of solid volcanic rock—the 8th wonder of the ancient world.
+                    {t.services.eth.lalibelaDesc}
                   </p>
                   <Link
                     href="/packages/lalibela"
                     className="inline-flex items-center gap-2 text-xs font-bold text-[#B5CDD1] hover:text-white pt-2"
                   >
-                    <span>View Lalibela Package</span>
+                    <span>{t.services.eth.lalibelaBtn}</span>
                     <ArrowUpRight className="w-4 h-4" />
                   </Link>
                 </div>
@@ -316,17 +316,17 @@ export default function ServicesSection({ onSelectService }: ServicesSectionProp
                 <div className="absolute inset-0 bg-gradient-to-t from-[#13222E]/90 via-[#13222E]/30 to-transparent"></div>
                 <div className="absolute bottom-8 left-8 right-8 text-white space-y-2">
                   <span className="inline-block px-3 py-1 rounded-full bg-white/20 backdrop-blur-md text-white text-xs font-bold">
-                    Highland Wildlife Trek
+                    {t.services.eth.simienBadge}
                   </span>
-                  <h4 className="text-2xl font-bold font-heading">Simien Mountains Park</h4>
+                  <h4 className="text-2xl font-bold font-heading">{t.services.eth.simienTitle}</h4>
                   <p className="text-sm text-white/80 font-light">
-                    Trek alongside rare Gelada baboons, Ethiopian wolves, and dramatic 1,500m mountain escarpments.
+                    {t.services.eth.simienDesc}
                   </p>
                   <Link
                     href="/packages/simien"
                     className="inline-flex items-center gap-2 text-xs font-bold text-[#B5CDD1] hover:text-white pt-2"
                   >
-                    <span>View Simien Package</span>
+                    <span>{t.services.eth.simienBtn}</span>
                     <ArrowUpRight className="w-4 h-4" />
                   </Link>
                 </div>
@@ -336,39 +336,39 @@ export default function ServicesSection({ onSelectService }: ServicesSectionProp
               <div className="md:col-span-4 bg-white p-6 rounded-2xl border border-[#E0EAEC] shadow-sm hover:shadow-md transition-all">
                 <div className="flex items-center gap-3 text-[#2E4A5E] font-bold text-lg mb-2 font-heading">
                   <Landmark className="w-5 h-5 text-[#B5CDD1]" />
-                  <span>Axum Stelae Kingdom</span>
+                  <span>{t.services.eth.axumTitle}</span>
                 </div>
                 <p className="text-xs text-[#566C7B] leading-relaxed mb-4">
-                  Discover ancient obelisks, royal tombs, and the legendary resting sanctuary of the Ark of the Covenant.
+                  {t.services.eth.axumDesc}
                 </p>
                 <Link href="/packages/lalibela" onClick={() => {}} className="text-xs font-bold text-[#2E4A5E] hover:underline flex items-center gap-1">
-                  <span>Explore Lalibela</span> <ArrowUpRight className="w-3 h-3" />
+                  <span>{t.services.eth.axumBtn}</span> <ArrowUpRight className="w-3 h-3" />
                 </Link>
               </div>
 
               <div className="md:col-span-4 bg-white p-6 rounded-2xl border border-[#E0EAEC] shadow-sm hover:shadow-md transition-all">
                 <div className="flex items-center gap-3 text-[#2E4A5E] font-bold text-lg mb-2 font-heading">
                   <Building2 className="w-5 h-5 text-[#B5CDD1]" />
-                  <span>Gondar Royal Enclosure</span>
+                  <span>{t.services.eth.gondarTitle}</span>
                 </div>
                 <p className="text-xs text-[#566C7B] leading-relaxed mb-4">
-                  Walk through Fasil Ghebbi, the Camelot of Africa, featuring 17th-century castles and imperial palaces.
+                  {t.services.eth.gondarDesc}
                 </p>
                 <Link href="/packages/simien" className="text-xs font-bold text-[#2E4A5E] hover:underline flex items-center gap-1">
-                  <span>Explore Gondar</span> <ArrowUpRight className="w-3 h-3" />
+                  <span>{t.services.eth.gondarBtn}</span> <ArrowUpRight className="w-3 h-3" />
                 </Link>
               </div>
 
               <div className="md:col-span-4 bg-white p-6 rounded-2xl border border-[#E0EAEC] shadow-sm hover:shadow-md transition-all">
                 <div className="flex items-center gap-3 text-[#2E4A5E] font-bold text-lg mb-2 font-heading">
                   <Compass className="w-5 h-5 text-[#B5CDD1]" />
-                  <span>Afar & Danakil Depression</span>
+                  <span>{t.services.eth.afarTitle}</span>
                 </div>
                 <p className="text-xs text-[#566C7B] leading-relaxed mb-4">
-                  Experience Earth&apos;s lowest volcanic salt desert, Erta Ale active lava lake, and neon hydrothermal springs.
+                  {t.services.eth.afarDesc}
                 </p>
                 <Link href="/packages/lalibela" className="text-xs font-bold text-[#2E4A5E] hover:underline flex items-center gap-1">
-                  <span>Explore Afar</span> <ArrowUpRight className="w-3 h-3" />
+                  <span>{t.services.eth.afarBtn}</span> <ArrowUpRight className="w-3 h-3" />
                 </Link>
               </div>
 
@@ -384,23 +384,23 @@ export default function ServicesSection({ onSelectService }: ServicesSectionProp
               <div className="lg:col-span-5 space-y-6">
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EBF3F4] text-[#2E4A5E] text-xs font-bold uppercase tracking-wider">
                   <Stethoscope className="w-4 h-4 text-[#2E4A5E]" />
-                  <span>Global Healthcare Travel</span>
+                  <span>{t.services.med.badgeLabel}</span>
                 </div>
 
                 <h3 className="text-3xl font-bold font-heading text-[#1E3342]">
-                  Medical Tourism in India
+                  {t.services.med.heading}
                 </h3>
 
                 <p className="text-sm text-[#566C7B] leading-relaxed">
-                  Roha Travel provides compassionate, seamless medical travel coordination to premier JCI-accredited super-specialty hospitals in India (New Delhi, Mumbai, Bangalore). We handle everything so patients and families can focus entirely on recovery.
+                  {t.services.med.description}
                 </p>
 
                 <div className="space-y-3 pt-2">
                   {[
-                    { title: 'Hospital Coordination', desc: 'Direct doctor consultations and appointment priority with top surgeons.', icon: Building2 },
-                    { title: 'Medical Visa Assistance', desc: 'Fast-track medical visa invitation letters and processing.', icon: FileCheck2 },
-                    { title: 'Travel & Accommodation', desc: 'Flights, airport ambulance pick-ups, and patient-friendly hotels.', icon: Hotel },
-                    { title: 'End-to-End Concierge', desc: 'Dedicated Amharic translator and 24/7 personal coordinator on site.', icon: HeartHandshake },
+                    { title: t.services.med.f1Title, desc: t.services.med.f1Desc, icon: Building2 },
+                    { title: t.services.med.f2Title, desc: t.services.med.f2Desc, icon: FileCheck2 },
+                    { title: t.services.med.f3Title, desc: t.services.med.f3Desc, icon: Hotel },
+                    { title: t.services.med.f4Title, desc: t.services.med.f4Desc, icon: HeartHandshake },
                   ].map((item, idx) => (
                     <div key={idx} className="flex items-start gap-3 p-3 rounded-xl bg-[#F7FAFA] border border-[#E0EAEC]">
                       <item.icon className="w-5 h-5 text-[#2E4A5E] shrink-0 mt-0.5" />
@@ -416,7 +416,7 @@ export default function ServicesSection({ onSelectService }: ServicesSectionProp
                     href="/packages/india-medical"
                     className="btn-primary text-xs py-3.5 px-7"
                   >
-                    <span>View Medical Tourism Package</span>
+                    <span>{t.services.med.btn}</span>
                     <ArrowUpRight className="w-4 h-4" />
                   </Link>
               </div>
@@ -430,8 +430,8 @@ export default function ServicesSection({ onSelectService }: ServicesSectionProp
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#13222E]/80 via-transparent to-transparent"></div>
                 <div className="absolute bottom-6 left-6 right-6 p-4 rounded-xl bg-white/90 backdrop-blur-md text-[#1E3342] border border-[#E0EAEC]">
-                  <p className="text-xs font-bold uppercase tracking-wider text-[#2E4A5E]">Trusted Medical Partner Network</p>
-                  <p className="text-xs text-[#566C7B]">Partnered with Apollo Hospitals, Fortis Healthcare, Max Healthcare & Manipal.</p>
+                  <p className="text-xs font-bold uppercase tracking-wider text-[#2E4A5E]">{t.services.med.partnerBadge}</p>
+                  <p className="text-xs text-[#566C7B]">{t.services.med.partnerDesc}</p>
                 </div>
               </div>
 
@@ -452,34 +452,34 @@ export default function ServicesSection({ onSelectService }: ServicesSectionProp
                   className="object-cover" 
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
-                <div className="absolute bottom-6 left-6 right-6">
-                  <span className="bg-[#B5CDD1] text-[#13222E] text-xs font-bold px-3 py-1 rounded-full">High-Aerial Thrill</span>
-                  <h4 className="text-2xl font-bold font-heading text-white mt-1">Sky High Freedom</h4>
+                <div className="absolute bottom-6 left-6">
+                  <span className="bg-[#B5CDD1] text-[#13222E] text-xs font-bold px-3 py-1 rounded-full">{t.services.adv.imageBadge}</span>
+                  <h4 className="text-2xl font-bold font-heading text-white mt-1">{t.services.adv.imageTitle}</h4>
                 </div>
               </div>
 
               <div className="space-y-6">
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#B5CDD1]/20 border border-[#B5CDD1]/40 text-[#B5CDD1] text-xs font-bold uppercase tracking-wider">
                   <Wind className="w-4 h-4" />
-                  <span>Extreme & Aerial Sports</span>
+                  <span>{t.services.adv.badgeLabel}</span>
                 </div>
 
                 <h3 className="text-3xl font-bold font-heading">
-                  Adventure Tourism: Paramotoring & Paragliding
+                  {t.services.adv.heading}
                 </h3>
 
                 <p className="text-white/80 text-sm leading-relaxed">
-                  Soar high above breathtaking Ethiopian rift valleys and mountain ranges with certified international flight instructors. Experience the adrenaline of tandem paramotoring and thermal paragliding with top-grade safety equipment.
+                  {t.services.adv.description}
                 </p>
 
                 <div className="grid grid-cols-2 gap-4">
                   <div className="p-4 rounded-xl bg-white/10 border border-white/10">
-                    <h4 className="font-bold text-[#B5CDD1] text-base mb-1">Tandem Paragliding</h4>
-                    <p className="text-xs text-white/70">Silent glide over lush mountain peaks with seasoned pilots.</p>
+                    <h4 className="font-bold text-[#B5CDD1] text-base mb-1">{t.services.adv.card1Title}</h4>
+                    <p className="text-xs text-white/70">{t.services.adv.card1Desc}</p>
                   </div>
                   <div className="p-4 rounded-xl bg-white/10 border border-white/10">
-                    <h4 className="font-bold text-[#B5CDD1] text-base mb-1">Paramotoring Flights</h4>
-                    <p className="text-xs text-white/70">Powered flight exploration over lakes and scenic valleys.</p>
+                    <h4 className="font-bold text-[#B5CDD1] text-base mb-1">{t.services.adv.card2Title}</h4>
+                    <p className="text-xs text-white/70">{t.services.adv.card2Desc}</p>
                   </div>
                 </div>
 
@@ -487,7 +487,7 @@ export default function ServicesSection({ onSelectService }: ServicesSectionProp
                     href="/packages/adventure"
                     className="btn-mint py-3.5 px-7 text-xs font-bold"
                   >
-                    <span>View Adventure Package</span>
+                    <span>{t.services.adv.btn}</span>
                     <ArrowUpRight className="w-4 h-4" />
                   </Link>
               </div>
